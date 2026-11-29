@@ -46,3 +46,8 @@ Prova social, antes/depois e depoimentos: só reais, com autorização escrita.
 - Narração Kokoro em `/home/claude/tts` (modelos do GitHub do kokoro-onnx). Node modules em `/home/claude/carrossel-30mais/node_modules`.
 - Estático "Imagem": `tools/carrossel/imagem.mjs specs.json` + `tools/carrossel/render.mjs` (design system do carrossel). Specs de 26/11–07/12 em `tools/carrossel/imagens-2026-11-26-a-12-07.json`.
 - Meta de volume (24/11): todo dia Reel 11:45 + estático 18:45 + 2 stories (pergunta 11:45, chamada do post 18:45).
+
+## Atualização de 29/11/2026 (decisão do Ricardo): Reels com gravação real
+- O Ricardo passou a gravar as falas na academia. **A regra "sem foto do Ricardo no Reel" está revogada para esses vídeos**: gente real retém mais do que animação pura no nicho 30+.
+- Pipeline em `tools/reels-reais/` ([README](reels-reais/README.md)): conversão do HDR do iPhone para SDR (sem ela o laranja vira vermelho no celular), fala em 1.5x, legendas Anton, overlays, vinheta `gfx/vinheta.mp4` e capa própria (`capa.py`) com o frame dele, aprovada em 29/11.
+- Primeiros aprovados: "Depois dos 30 você perde músculo" e "Cardio em jejum".
