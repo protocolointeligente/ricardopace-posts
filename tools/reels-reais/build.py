@@ -4,7 +4,7 @@ Uso: python3 tools/reels-reais/build.py spec.json   (gera <name>-sem-trilha.mp4 
 
 spec.json:
   name        nome dos arquivos de saída
-  segments    [{src, start, end, zooms:[[t_rel, z], ...], speed?, dim?}] ou {bg:"0x0B0B0C", start:0, end:dur} (cena gráfica)
+  segments    [{src, start, end, zooms:[[t_rel, z], ...], speed?, dim?, sdr?}]  (sdr: true = fonte já em SDR, ex. foto) ou {bg:"0x0B0B0C", start:0, end:dur} (cena gráfica)
   cues        [{t, end, text}] legendas no tempo final; *palavra* = destaque laranja
   overlays    [{t, end, ass, layer?, style?}] eventos ASS crus (Big, Small, Box)
   voice       (opcional) WAV de voz gravada à parte; o áudio dos clipes é descartado
@@ -49,7 +49,8 @@ for si, seg in enumerate(S["segments"]):
         p = f"{TMP}/p{si:02d}_{zi:02d}.mp4"
         zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
         yoff = seg.get("yfocus", 0.42)  # foco vertical (rosto um pouco acima do centro)
-        vf = (f"{TM}scale={zw}:{zh}:flags=lanczos,crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*{yoff},"
+        tm = "" if seg.get("sdr") else TM  # "sdr": true para fotos/clipes já em SDR (sem tonemap)
+        vf = (f"{tm}scale={zw}:{zh}:flags=lanczos,crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*{yoff},"
               f"fps={FPS},setsar=1,format=yuv420p")
         N = round((t1 - t0) * FPS); D = N / FPS  # duração exata em frames: sem deriva de A/V
         af = ("highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,aresample=48000,"

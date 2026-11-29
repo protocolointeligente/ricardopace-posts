@@ -5,6 +5,9 @@ Uso: python3 tools/reels-reais/capa.py capa.json
               "lines": [["CARDIO EM JEJUM", "branco", 200], ["GORDURA?", "laranja", 240]],
               "zoom": 1.0, "yfocus": 0.0}
   zoom/yfocus: reenquadram o frame (ex.: zoom 1.2 + yfocus 0.85 sobe o rosto para cima do título).
+  "frame" pode ser foto (.jpg/.png): entra direto, sem conversão de HDR.
+  "topo": true põe o título no alto (y 420) e escurece de cima para baixo, para não cobrir o assunto
+  que está na metade de baixo (ex.: o visor da balança).
 
 Todo o texto fica entre y 240 e 1680, a área que aparece no recorte 3:4 da grade do perfil;
 grava também <out>-grade.jpg com esse recorte para conferir.
@@ -22,10 +25,18 @@ C = json.load(open(sys.argv[1]))
 anton = lambda s: ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), s)
 inter = lambda s: ImageFont.truetype(os.path.join(FONTS, "Inter-Black.ttf"), s)
 
-frame = C["out"] + ".frame.png"
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(C.get("at", 1.0)), "-i", C["frame"],
-                "-frames:v", "1", "-vf", TM, frame], check=True)
-im = Image.open(frame).convert("RGB"); os.remove(frame)
+if C["frame"].lower().endswith((".jpg", ".jpeg", ".png")):
+    from PIL import ImageOps
+    im = ImageOps.exif_transpose(Image.open(C["frame"])).convert("RGB")
+    s = max(1080 / im.width, 1920 / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x, y = (im.width - 1080) // 2, (im.height - 1920) // 2
+    im = im.crop((x, y, x + 1080, y + 1920))
+else:
+    frame = C["out"] + ".frame.png"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(C.get("at", 1.0)), "-i", C["frame"],
+                    "-frames:v", "1", "-vf", TM, frame], check=True)
+    im = Image.open(frame).convert("RGB"); os.remove(frame)
 z = C.get("zoom", 1.0)
 if z != 1.0:
     im = im.resize((int(1080 * z), int(1920 * z)), Image.LANCZOS)
@@ -34,15 +45,20 @@ if z != 1.0:
 im = ImageEnhance.Contrast(im).enhance(1.08)
 
 # degradê escuro de baixo para cima: o texto fica legível sobre qualquer fundo
+TOPO = C.get("topo", False)
 g = Image.new("L", (1, 1920))
 for y in range(1920):
-    g.putpixel((0, y), 0 if y < 560 else min(240, int((y - 560) / 700 * 240)))
+    if TOPO:  # escuro em cima (título), assunto visível embaixo; rodapé escurece para o @
+        a = max(0, min(235, int((1150 - y) / 800 * 235))) if y < 1150 else min(200, max(0, int((y - 1500) / 300 * 200)))
+    else:
+        a = 0 if y < 560 else min(240, int((y - 560) / 700 * 240))
+    g.putpixel((0, y), a)
 im = Image.composite(Image.new("RGB", (1080, 1920), BK), im, g.resize((1080, 1920)))
 d = ImageDraw.Draw(im)
 d.rectangle([0, 0, 1080, 14], fill=COR["laranja"])
 
 # linhas empilhadas a partir de y 880, cada uma reduzida até caber em 960 px
-y = 880
+y = 420 if TOPO else 880
 d_pill = C.get("pill")
 if d_pill:
     pf = inter(46); tw = d.textlength(d_pill, font=pf); px = (1080 - tw) / 2

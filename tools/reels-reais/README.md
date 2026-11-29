@@ -13,7 +13,8 @@ Estrutura igual à dos outros Reels: **gancho → conteúdo → CTA → vinheta*
 | `build.py` | Monta o Reel a partir de um `spec.json`: cortes, zoom alternado, conversão HDR→SDR, legendas e overlays ASS, barra de progresso, vinheta, versões com e sem trilha em −14 LUFS |
 | `voz.py` | Enxuga uma fala gravada à parte: junta os trechos escolhidos com pausas curtas e acelera (ex.: 1.5x) |
 | `asr.py` | Transcrição local (Whisper small, sherpa-onnx) para achar takes, cortes e tempos de legenda |
-| `capa.py` | Capa 1080×1920 no padrão Pace, com texto dentro do recorte 3:4 da grade |
+| `capa.py` | Capa 1080×1920 no padrão Pace, com texto dentro do recorte 3:4 da grade (frame de vídeo ou foto; título embaixo ou no alto) |
+| `kb.py` | Foto -> clipe com zoom lento (Ken Burns), para quando não há vídeo da cena |
 | `trilha.py` | Trilha sintetizada (sem direitos de terceiros) para a versão com trilha |
 | `fonts/` | Anton e Inter Black em TTF (SIL OFL), lidas pelo libass e pela capa |
 | `exemplos/` | Os dois primeiros Reels aprovados (29/11/2026), reproduzíveis |
