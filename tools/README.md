@@ -51,3 +51,23 @@ Prova social, antes/depois e depoimentos: só reais, com autorização escrita.
 - O Ricardo passou a gravar as falas na academia. **A regra "sem foto do Ricardo no Reel" está revogada para esses vídeos**: gente real retém mais do que animação pura no nicho 30+.
 - Pipeline em `tools/reels-reais/` ([README](reels-reais/README.md)): conversão do HDR do iPhone para SDR (sem ela o laranja vira vermelho no celular), fala em 1.5x, legendas Anton, overlays, vinheta `gfx/vinheta.mp4` e capa própria (`capa.py`) com o frame dele, aprovada em 29/11.
 - Primeiros aprovados: "Depois dos 30 você perde músculo" e "Cardio em jejum".
+
+## Ferramentas externas adotadas (01/12/2026)
+
+### Humanizer — tirar a "cara de IA" de legendas, carrosséis e roteiros
+- Onde está: `.claude/skills/humanizer/` (cópia do oficial, licença MIT; origem em `ORIGEM.md`).
+- Quando usar: em toda legenda, texto de carrossel e roteiro antes de mandar para aprovação.
+- Regras do Ricardo por cima da skill: português do Brasil, tom direto e técnico, nenhum travessão,
+  nada de frase de efeito no fim do parágrafo, números em algarismo, sem mudar fato, número, nome ou referência.
+- Não serve para enganar detector de IA (o próprio README avisa); é para o leitor.
+
+### yt-dlp — baixar vídeo
+- Instalar: `python3 -m pip install -U --break-system-packages "yt-dlp[default]"` (precisa de FFmpeg).
+- Listar formatos sem baixar: `yt-dlp -F "LINK"`. Baixar em MP4 na melhor qualidade: `yt-dlp -t mp4 "LINK"`.
+  Só o áudio: `yt-dlp -t mp3 "LINK"`. Legenda: `--write-subs --sub-langs pt`.
+- Só em vídeo do próprio Ricardo, de licença aberta ou com permissão escrita: os termos do YouTube e do
+  TikTok proíbem baixar conteúdo de terceiros. Referência de concorrente se analisa assistindo, não baixando.
+- Uso típico aqui: backup dos Reels publicados, recuperar um vídeo dele que só está no Instagram para reeditar.
+
+### Superpowers — não usar aqui
+- Só no desenvolvimento do Enky, em feature grande: consome muito token.
