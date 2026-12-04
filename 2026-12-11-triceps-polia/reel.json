@@ -1,0 +1,58 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "TRÍCEPS",
+   "l1": "Tríceps não cresce?",
+   "big": "SÓ POLIA?",
+   "l3": "o erro tá aí",
+   "x": true,
+   "text": "Tríceps não cresce? O erro pode ser fazer só a polia.",
+   "caption": "Tríceps não cresce? O erro: *só polia.*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE ACONTECE",
+   "title": "Braço pra baixo, <o>cabeça longa</o> encurtada",
+   "sub": "Com o braço <o>acima da cabeça</o>, ela trabalha alongada.",
+   "text": "Com o braço pra baixo, a cabeça longa do tríceps trabalha encurtada. Com o braço acima da cabeça, ela trabalha alongada.",
+   "caption": "Braço acima da cabeça: *tríceps alongado.*"
+  },
+  {
+   "type": "versus",
+   "title": "Em <o>12 semanas</o>",
+   "a": {
+    "label": "Braço ao lado",
+    "val": "+14%",
+    "h": 0.6
+   },
+   "b": {
+    "label": "Acima da cabeça",
+    "val": "+20%",
+    "h": 0.86
+   },
+   "note": "Mesmo usando <o>menos carga</o>.",
+   "ref": "Maeo et al., Eur J Sport Sci 2023 (21 adultos, ressonância)",
+   "text": "Num estudo de doze semanas, o tríceps cresceu cerca de catorze por cento com o braço ao lado, e vinte por cento com o braço acima da cabeça. Mesmo usando menos carga."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "Faz <o>assim</o>",
+   "items": [
+    "Gosta da polia? <span class=o>Mantém</span>",
+    "Soma 1 exercício com o braço <span class=o>acima da cabeça</span>",
+    "Ex.: tríceps francês ou na polia, <span class=o>de costas</span>"
+   ],
+   "text": "No seu treino: gosta da polia? Mantém. Mas soma um exercício com o braço acima da cabeça, tipo o tríceps francês, ou na polia, de costas pra ela."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>só faz polia</o>",
+   "text": "Manda pra quem só faz tríceps na polia. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}

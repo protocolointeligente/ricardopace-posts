@@ -1,0 +1,58 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "POSTERIOR DE COXA",
+   "l1": "Posterior não cresce?",
+   "big": "DEITADO?",
+   "l3": "o erro tá aí",
+   "x": true,
+   "text": "Posterior de coxa não cresce? O erro pode ser fazer só a flexora deitada.",
+   "caption": "Posterior não cresce? *Só flexora deitada?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE MUDA",
+   "title": "Sentado, ele trabalha <o>alongado</o>",
+   "sub": "Com o quadril dobrado, o músculo <o>estica mais</o> a cada repetição.",
+   "text": "Sentado, com o quadril dobrado, o posterior de coxa trabalha mais alongado a cada repetição.",
+   "caption": "Sentado, o posterior *trabalha alongado.*"
+  },
+  {
+   "type": "versus",
+   "title": "Em <o>12 semanas</o>",
+   "a": {
+    "label": "Flexora deitada",
+    "val": "+9%",
+    "h": 0.55
+   },
+   "b": {
+    "label": "Flexora sentada",
+    "val": "+14%",
+    "h": 0.86
+   },
+   "note": "Mesma carga relativa, mesmas séries.",
+   "ref": "Maeo et al., Med Sci Sports Exerc 2021 (20 adultos, ressonância)",
+   "text": "Num estudo de doze semanas, com as mesmas séries, o posterior cresceu nove por cento na flexora deitada, e catorze por cento na sentada."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "Faz <o>assim</o>",
+   "items": [
+    "Tem flexora sentada? <span class=o>Prioriza ela</span>",
+    "Só tem a deitada? <span class=o>Ela funciona</span>",
+    "Desce até o fim, <span class=o>sem pressa</span>"
+   ],
+   "text": "No seu treino: tem flexora sentada? Prioriza ela. Só tem a deitada? Ela também funciona. E desce até o fim, sem pressa."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>pula o posterior</o>",
+   "text": "Manda pra quem sempre pula o posterior de coxa. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
