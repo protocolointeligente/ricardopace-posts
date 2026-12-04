@@ -29,6 +29,7 @@ import numpy as np
 
 T = os.path.dirname(os.path.abspath(__file__))
 GFX = os.path.join(T, 'gfx')
+LOGO = 'file://' + os.path.join(os.path.dirname(T), 'brand', 'kit', 'logos', 'RP-personal-horizontal-escuro.svg')  # assinatura do brandbook
 TTS_DIR = os.environ.get('TTS_DIR', '/home/claude/tts')
 LEAD, GAP, SR = 0.12, 0.38, 48000
 
@@ -121,38 +122,38 @@ def scene_html(i, s):
 CSS = '''
 .sc{position:absolute;inset:0;opacity:0}
 .w{position:absolute;left:80px;right:80px;top:340px;text-align:center}
-#prog{position:absolute;left:0;top:0;height:10px;background:#FF6A00;width:1080px;transform-origin:0 0;z-index:9}
+#prog{position:absolute;left:0;top:0;height:10px;background:#FF650F;width:1080px;transform-origin:0 0;z-index:9}
 .l1{font-size:118px;line-height:1.02;white-space:nowrap}.big{font-size:232px;line-height:.92;margin:14px 0;white-space:nowrap}
-.stripes{position:absolute;left:-400px;right:-400px;top:1120px;height:120px;background:repeating-linear-gradient(-45deg,#FF6A00 0 34px,transparent 34px 80px);opacity:.16}
-.ring{position:absolute;left:540px;top:760px;width:900px;height:900px;margin:-450px 0 0 -450px;border:6px solid #FF6A00;border-radius:50%;opacity:0}
+.stripes{position:absolute;left:-400px;right:-400px;top:1120px;height:120px;background:repeating-linear-gradient(-45deg,#FF650F 0 34px,transparent 34px 80px);opacity:.16}
+.ring{position:absolute;left:540px;top:760px;width:900px;height:900px;margin:-450px 0 0 -450px;border:6px solid #FF650F;border-radius:50%;opacity:0}
 .xm{position:absolute;left:465px;top:1000px;width:150px;height:150px;border-radius:50%;background:#E53935;color:#fff;font-size:110px;line-height:150px;text-align:center;font-weight:900}
 .w>.tag{display:table;margin:0 auto 34px}
 .box>div:last-child{flex:1}
-.kick{font-size:38px;letter-spacing:.18em;color:#A6A6AB;margin-bottom:34px}
+.kick{font-size:38px;letter-spacing:.18em;color:#A8A39A;margin-bottom:34px}
 .ti{font-size:128px;line-height:1.0}.ti2{font-size:104px;line-height:1.0}
 .sub{font-size:54px;line-height:1.28;font-weight:700;margin-top:46px;color:#E9E9E6}
 .num{font-size:300px;line-height:.95;margin-top:40px;white-space:nowrap}.lbl{font-size:84px;margin-top:6px}
 .note{font-size:50px;line-height:1.25;font-weight:700;margin-top:56px;color:#E9E9E6}
 .stamp{position:absolute;left:0;right:0;top:1060px;text-align:center}
-.stamp div{display:inline-block;border:10px solid #FF6A00;color:#FF6A00;font-family:A;font-size:120px;padding:2px 44px;transform:rotate(-4deg)}
-.ref{position:absolute;left:90px;right:90px;top:1250px;font-size:28px;color:#A6A6AB;font-weight:600;text-align:center}
+.stamp div{display:inline-block;border:10px solid #FF650F;color:#FF650F;font-family:A;font-size:120px;padding:2px 44px;transform:rotate(-4deg)}
+.ref{position:absolute;left:90px;right:90px;top:1250px;font-size:28px;color:#A8A39A;font-weight:600;text-align:center}
 .cols{display:flex;justify-content:center;gap:90px;margin-top:50px;align-items:flex-end}
 .col{width:330px;text-align:center}.val{font-size:96px;margin-bottom:16px;min-height:10px}
 .barw{height:520px;display:flex;align-items:flex-end;justify-content:center}
-.bar{width:230px;transform-origin:50% 100%}.bar.a{background:#3A3A40}.bar.b{background:#FF6A00}
+.bar{width:230px;transform-origin:50% 100%}.bar.a{background:#3A3631}.bar.b{background:#FF650F}
 .cl{font-size:44px;line-height:1.15;margin-top:22px}
 ul{list-style:none;margin-top:60px;display:flex;flex-direction:column;gap:40px;text-align:left}
 li{display:flex;gap:30px;align-items:center;font-size:56px;line-height:1.15}
-li b{flex:none;width:92px;height:92px;background:#FF6A00;color:#0B0B0C;display:flex;align-items:center;justify-content:center;font-size:58px}
+li b{flex:none;width:92px;height:92px;background:#FF650F;color:#141210;display:flex;align-items:center;justify-content:center;font-size:58px}
 .cta .ti{font-size:110px}
-.box{margin:70px auto 0;width:920px;border:8px solid #FF6A00;padding:34px 36px;display:flex;align-items:center;gap:30px;text-align:left;font-size:46px;line-height:1.25}
-.box .ar{font-size:100px;color:#FF6A00}
-.seg{margin-top:60px;font-size:46px;color:#A6A6AB}.seg b{color:#F7F7F5}
+.box{margin:70px auto 0;width:920px;border:8px solid #FF650F;padding:34px 36px;display:flex;align-items:center;gap:30px;text-align:left;font-size:46px;line-height:1.25}
+.box .ar{font-size:100px;color:#FF650F}
+.seg{margin-top:60px;font-size:46px;color:#A8A39A}.seg b{color:#F7F4EE}
 #cap{position:absolute;left:60px;right:60px;top:1300px;height:170px;display:flex;align-items:center;justify-content:center;text-align:center}
-.cp{position:absolute;opacity:0;font-family:A;font-size:104px;line-height:1.02;text-transform:uppercase;color:#F7F7F5;
- -webkit-text-stroke:3px #0B0B0C;paint-order:stroke fill;text-shadow:0 6px 0 #0B0B0C,0 10px 30px rgba(0,0,0,.65)}
-#brand{position:absolute;left:0;right:0;top:1560px;text-align:center;font-size:30px;letter-spacing:.2em;color:#A6A6AB}
-#brand b{font-family:A;font-weight:400;font-size:36px;color:#F7F7F5;letter-spacing:.04em;margin-right:12px}
+.cp{position:absolute;opacity:0;font-family:A;font-size:104px;line-height:1.02;text-transform:uppercase;color:#F7F4EE;
+ -webkit-text-stroke:3px #141210;paint-order:stroke fill;text-shadow:0 6px 0 #141210,0 10px 30px rgba(0,0,0,.65)}
+#brand{position:absolute;left:0;right:0;top:1550px;display:flex;justify-content:center;opacity:.9}
+#brand img{display:block;height:56px;width:auto}
 '''
 
 
@@ -191,7 +192,7 @@ def build(pasta):
     meta = [{'type': s['type'], 'at': s.get('at'), **x} for s, x in zip(sc, tl)]
     page = f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{GFX}/base.css">
 <script src="{GFX}/gsap.min.js"></script><style>{CSS}</style></head><body><div class="bg"></div><div class="grid" id="grid"></div>
-<div id="prog"></div>{body}<div id="cap">{capdiv}</div><div id="brand"><b>RICARDO PACE</b>| CIÊNCIA E TREINAMENTO</div>
+<div id="prog"></div>{body}<div id="cap">{capdiv}</div><div id="brand"><img src="{LOGO}"></div>
 <script>
 const M={json.dumps(meta)},C={json.dumps([{k: c[k] for k in ('f', 't')} for c in caps])},TOT={total};
 document.fonts.ready.then(()=>{{

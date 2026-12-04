@@ -14,7 +14,7 @@ TT = round(V["total"] + 1.0, 3)  # CTA fica ~1 s na tela depois da fala
 # o visor fica acima da faixa de legenda (y 1300): zoom + foco embaixo sobem o número no quadro
 segs = [{"src": U + "IMG_1690.mov", "start": 0.0, "end": B1, "zooms": [[0, 1.0]], "yfocus": 0.5},
         {"src": U + "IMG_1690.mov", "start": B1, "end": B2, "zooms": [[0, 1.6]], "yfocus": 1.0},
-        {"bg": "0x0B0B0C", "start": 0, "end": B3 - B2},
+        {"bg": "0x141210", "start": 0, "end": B3 - B2},
         {"src": U + "IMG_1701.mov", "start": 10.0, "end": 10.0 + B4 - B3, "zooms": [[0, 1.0], [(B4 - B3) / 2, 1.15]]},
         {"src": U + "IMG_1700.mov", "start": 3.0, "end": 3.0 + B5 - B4, "zooms": [[0, 1.12]]},
         {"src": U + "IMG_1690.mov", "start": 3.0, "end": 3.0 + TT - B5, "zooms": [[0, 1.6]], "yfocus": 1.0, "dim": 0.4}]
@@ -36,11 +36,11 @@ for k, txt in TXT.items():
         d = (b - a) * l / sum(L); cues.append({"t": round(t, 2), "end": round(t + d + 0.1, 2), "text": " ".join(bl)}); t += d
 for i in range(len(cues) - 1):
     cues[i]["end"] = min(cues[i]["end"], cues[i + 1]["t"])
-O, W = "\\c&H00006AFF&", "\\c&H00FFFFFF&"
+O, W = "\\c&H000F65FF&", "\\c&H00FFFFFF&"
 POP = "\\fscx50\\fscy50\\t(0,130,\\fscx108\\fscy108)\\t(130,200,\\fscx100\\fscy100)"
 t8 = lambda x, y, fs, txt, e="": "{\\an8\\pos(%d,%d)\\fs%d%s}%s" % (x, y, fs, e, txt)
 box = lambda x, y, w, h, extra="": "{\\an7\\pos(%d,%d)\\p1%s\\fad(100,100)}m 0 0 l %d 0 %d %d 0 %d{\\p0}" % (x, y, extra, w, w, h, h)
-item = lambda y, mark, cor, txt: "{\\an7\\pos(140,%d)\\fs96\\fad(80,0)}{\\fnDejaVu Sans\\b1%s}%s {\\fnAnton\\b0%s}%s" % (y, cor, mark, W, txt)
+item = lambda y, mark, cor, txt: "{\\an7\\pos(140,%d)\\fs96\\fad(80,0)}{\\fnDejaVu Sans\\b1%s}%s {\\fnOpen Sans Condensed\\b0%s}%s" % (y, cor, mark, W, txt)
 ov = []
 A = lambda a, b, s, l=2, st="Big": ov.append({"t": round(a, 2), "end": round(b, 2), "ass": s, "layer": l, "style": st})
 # gancho: foto da balança
@@ -51,7 +51,7 @@ A(B1 + 0.5, B2, t8(540, 540, 90, "DE UM DIA PRO OUTRO", "\\fad(80,0)"))
 # por que varia (cena gráfica)
 a4, b4 = P["c04"]; dur4 = b4 - a4
 A(B2, B3, t8(540, 330, 110, "O QUE MEXE NA {%s}BALANÇA" % O, POP))
-A(B2 + 0.02, B3, box(80, 520, 920, 430, "\\1c&H1D1A1A&\\1a&H00&\\bord4\\3c&H00006AFF&"), 1, "Box")
+A(B2 + 0.02, B3, box(80, 520, 920, 430, "\\1c&H171A1C&\\1a&H00&\\bord4\\3c&H000F65FF&"), 1, "Box")
 A(a4 + 0.05, B3, item(550, "•", O, "ÁGUA"))
 A(a4 + dur4 * 0.08, B3, item(680, "•", O, "CARBOIDRATO DE ONTEM"))
 A(a4 + dur4 * 0.30, B3, item(810, "•", O, "CICLO MENSTRUAL"))

@@ -14,7 +14,7 @@ const FOTOS = "/home/claude/ricardopace-posts/fotos";
 const OUT = path.join(HERE, "saida");
 fs.mkdirSync(OUT, { recursive: true });
 
-const C = { o: "#FF6A00", ink: "#0B0B0C", ink2: "#151518", ink3: "#232328", paper: "#F3F2EF", card: "#FFFFFF", mu: "#5E5E63", line: "#D9D8D4" };
+const C = { o: "#FF650F", ink: "#141210", ink2: "#1C1A17", ink3: "#2B2824", paper: "#F7F4EE", card: "#FFFFFF", mu: "#5F5A52", line: "#D9D8D4" };
 const TOTAL = 21;
 
 const css = `
@@ -24,7 +24,7 @@ ${[400, 500, 600, 700, 800].map((w) => `@font-face{font-family:Inter;font-weight
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,sans-serif;color:${C.ink};-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:${C.paper};page-break-after:always;padding:20mm 17mm 22mm;display:flex;flex-direction:column}
-.pg.dark{background:${C.ink};color:#F7F7F5}
+.pg.dark{background:${C.ink};color:#F7F4EE}
 .h{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.95;font-weight:400;letter-spacing:.005em}
 .o{color:${C.o}}
 .top{position:absolute;left:17mm;right:17mm;top:9mm;display:flex;justify-content:space-between;font-size:8.5pt;font-weight:700;letter-spacing:.16em}
@@ -67,7 +67,7 @@ const pages = [];
 page++;
 pages.push(`<section class="pg dark" style="padding:0">
 <div style="position:absolute;inset:0;background:url('file://${FOTOS}/foto-04.jpg') center 18%/cover"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.35) 0%,rgba(11,11,12,.25) 30%,rgba(11,11,12,.85) 58%,${C.ink} 75%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.35) 0%,rgba(20,18,16,.25) 30%,rgba(20,18,16,.85) 58%,${C.ink} 75%)"></div>
 <div class="bar" style="width:100%"></div>
 <div style="position:absolute;left:17mm;right:17mm;top:12mm;font-size:9pt;font-weight:700;letter-spacing:.2em">RICARDO PACE <span style="opacity:.6;font-weight:500">| CIÊNCIA E TREINAMENTO</span></div>
 <div style="position:absolute;left:17mm;right:17mm;bottom:22mm">
@@ -131,7 +131,7 @@ pages.push(pg(`
 <div class="h" style="font-size:36pt;margin-top:5mm">Fome ou <span class="o">vontade?</span></div>
 <div class="txt"><p>Use quando bater vontade de comer fora das refeições. Pare 1 minuto e passe pelas 5 perguntas. Não é prova com nota: são pistas para você se conhecer melhor.</p></div>
 ${CHECKLIST.map((c, i) => `<div class="task" style="display:flex;gap:4mm;align-items:flex-start"><div class="h o" style="font-size:24pt;min-width:9mm">${i + 1}</div><div><b style="font-size:11pt">${c.q}</b><div style="margin-top:1mm;color:${C.mu}">${c.a}</div></div></div>`).join("")}
-<div class="box" style="background:${C.ink};color:#F7F7F5;margin-top:5mm">
+<div class="box" style="background:${C.ink};color:#F7F4EE;margin-top:5mm">
 <div class="h" style="font-size:15pt"><span class="o">Conclusão</span></div>
 <p class="small" style="margin-top:2mm">É fome? Coma a refeição ou o lanche do seu plano, sentado e com calma. É outra coisa? Pergunte: <b>do que eu preciso agora?</b> Descanso, pausa, conversa, movimento. Use o atalho que você vai criar no Dia 4.</p></div>
 <p class="ref">Dica: tire um print desta página e deixe no celular.</p>

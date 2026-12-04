@@ -1,16 +1,18 @@
-// Design system "Ricardo Pace — Ciência e Treinamento". Fonte única de tokens, CSS e componentes.
+import { readFileSync } from "node:fs";
+// Design system do @personal.ricardopace (Brandbook RP / Personal Trainer). Fonte única de tokens, CSS e componentes.
 
 export const TOKENS = {
-  orange: "#FF6A00",
-  ink: "#0B0B0C",
-  ink2: "#151518",
-  ink3: "#232328",
-  paper: "#F3F2EF",
-  white: "#F7F7F5",
-  muted: "#A6A6AB",
-  mutedDark: "#5E5E63",
+  // Brandbook Personal Ricardo Pace (dez/2026): preto #141210, laranja #FF650F, branco quente #F7F4EE.
+  orange: "#FF650F",
+  ink: "#141210",
+  ink2: "#1C1A17",
+  ink3: "#2B2824",
+  paper: "#F7F4EE",
+  white: "#F7F4EE",
+  muted: "#A8A39A",
+  mutedDark: "#5F5A52",
   handle: "@personal.ricardopace",
-  series: "CIÊNCIA E TREINAMENTO",
+  series: "PERSONAL TRAINER",
   author: "RICARDO PACE",
   photo: "/uploads/ricardo-capa.jpg",
 };
@@ -21,32 +23,31 @@ const T = TOKENS;
 const { width: W, height: H } = SIZE;
 
 export const BASE_CSS = `
-.s{position:relative;width:${W}px;height:${H}px;overflow:hidden;font-family:'Inter',sans-serif;}
+.s{position:relative;width:${W}px;height:${H}px;overflow:hidden;font-family:'Arimo','Liberation Sans',sans-serif;}
 .s.dark{background:${T.ink};color:${T.white};}
 .s.light{background:${T.paper};color:${T.ink};}
 .s.accent{background:${T.orange};color:${T.ink};}
-.h{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.004em;}
+.h{font-family:'Open Sans Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:.98;letter-spacing:0;}
 .o{color:${T.orange};}
 .accent .o{color:${T.white};}
 .pad{position:absolute;inset:0;padding:72px 72px 0 72px;display:flex;flex-direction:column;}
 .top{display:flex;align-items:center;justify-content:space-between;}
-.brand{font-size:22px;font-weight:700;letter-spacing:.2em;}
-.brand span{font-weight:400;opacity:.75;}
-.brand i{font-style:normal;color:${T.orange};margin:0 10px;}
-.accent .brand i{color:${T.ink};}
-.count{font-family:'Anton',sans-serif;font-size:46px;line-height:1;}
+.brand{display:flex;align-items:center;}
+.rp-logo{display:block;height:58px;width:auto;}
+.accent .rp-logo .t{fill:${T.ink};}
+.count{font-family:'Open Sans Condensed',sans-serif;font-weight:700;font-size:46px;line-height:1;}
 .count b{font-weight:400;color:${T.orange};}
 .accent .count b{color:${T.white};}
 .bar{position:absolute;left:0;top:0;height:8px;background:${T.orange};}
 .accent .bar{background:${T.ink};}
 .rule{width:110px;height:8px;background:${T.orange};margin:36px 0;}
 .accent .rule{background:${T.ink};}
-.body{font-size:38px;line-height:1.32;font-weight:500;}
-.body b{font-weight:800;}
+.body{font-size:38px;line-height:1.32;font-weight:400;}
+.body b{font-weight:700;}
 .foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:24px;}
 .dark .foot{border-top:2px solid ${T.ink3};}
 .light .foot{border-top:2px solid #D9D8D4;}
-.accent .foot{border-top:2px solid rgba(11,11,12,.25);}
+.accent .foot{border-top:2px solid rgba(20,18,16,.25);}
 .ref{font-size:19px;line-height:1.45;max-width:720px;opacity:.82;}
 .ref b{font-weight:800;}
 .handle{font-size:24px;font-weight:700;white-space:nowrap;}
@@ -54,10 +55,18 @@ export const BASE_CSS = `
 .accent .handle::after{background:${T.ink};}
 `;
 
+// Assinatura horizontal do brandbook (Rev02), lida do kit em brand/kit/logos: o desenho é exatamente o do logo.
+// Letras em currentColor (seguem o tema do slide); triângulo laranja, preto no slide de destaque.
+const LOGO_SVG = readFileSync(new URL("../../brand/kit/logos/RP-personal-horizontal-escuro.svg", import.meta.url), "utf8")
+  .replace("<svg ", '<svg class="rp-logo" aria-label="RP Ricardo Pace Personal Trainer" ')
+  .replaceAll('fill="#F7F4EE"', 'fill="currentColor"')
+  .replaceAll('fill="#FF650F"', 'class="t" fill="#FF650F"');
+export const brandMark = () => `<div class="brand">${LOGO_SVG}</div>`;
+
 const header = (n, total) => `
 <div class="bar" style="width:${Math.round((n / total) * W)}px"></div>
 <div class="top">
-  <div class="brand">${T.author}<i>|</i><span>${T.series}</span></div>
+  ${brandMark()}
   <div class="count"><b>${n}</b>/${total}</div>
 </div>`;
 
@@ -90,7 +99,7 @@ export const kicker = (label, { mt = 110 } = {}) =>
   `<div style="margin-top:${mt}px;font-size:30px;font-weight:700;letter-spacing:.18em;color:${T.muted};">${label}</div>`;
 
 export const stamp = (label) =>
-  `<div style="margin-top:48px;align-self:flex-start;transform:rotate(-3deg);border:6px solid ${T.orange};color:${T.orange};font-family:'Anton',sans-serif;font-size:64px;padding:6px 26px;letter-spacing:.04em;">${label}</div>`;
+  `<div style="margin-top:48px;align-self:flex-start;transform:rotate(-3deg);border:6px solid ${T.orange};color:${T.orange};font-family:'Open Sans Condensed',sans-serif;font-weight:700;font-size:64px;padding:6px 26px;letter-spacing:.04em;">${label}</div>`;
 
 export const rule = () => `<div class="rule"></div>`;
 
@@ -101,7 +110,7 @@ export const numbered = (items, { mt = 72, gap = 60, size = 40 } = {}) =>
   `<div style="margin-top:${mt}px;display:flex;flex-direction:column;gap:${gap}px;">${items
     .map(
       (t, i) => `<div style="display:flex;gap:34px;align-items:flex-start;">
-<div style="font-family:'Anton',sans-serif;font-size:64px;line-height:.9;color:${T.orange};min-width:86px;">${String(i + 1).padStart(2, "0")}</div>
+<div style="font-family:'Open Sans Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.9;color:${T.orange};min-width:86px;">${String(i + 1).padStart(2, "0")}</div>
 <div class="body" style="border-left:4px solid ${T.orange};padding-left:30px;font-size:${size}px;">${t}</div></div>`
     )
     .join("")}</div>`;
@@ -151,8 +160,8 @@ export const shareLine = (html) =>
 
 export const coverPhoto = (src = T.photo) => `
 <div style="position:absolute;right:-120px;top:140px;width:640px;height:calc(100% - 140px);background:url('${src}') center top/cover no-repeat, radial-gradient(circle at 60% 35%, #3a2a1f 0%, ${T.ink} 70%);"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg, ${T.ink} 44%, rgba(11,11,12,.7) 58%, rgba(11,11,12,0) 80%), linear-gradient(0deg, ${T.ink} 6%, rgba(11,11,12,0) 30%), linear-gradient(180deg, ${T.ink} 10%, rgba(11,11,12,0) 22%);"></div>`;
+<div style="position:absolute;inset:0;background:linear-gradient(90deg, ${T.ink} 44%, rgba(20,18,16,.7) 58%, rgba(20,18,16,0) 80%), linear-gradient(0deg, ${T.ink} 6%, rgba(20,18,16,0) 30%), linear-gradient(180deg, ${T.ink} 10%, rgba(20,18,16,0) 22%);"></div>`;
 
 export const ctaPhoto = (src = T.photo) => `
 <div style="position:absolute;right:-120px;bottom:0;width:620px;height:1000px;background:url('${src}') center top/cover no-repeat;opacity:.55;"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg, ${T.ink} 45%, rgba(11,11,12,.6) 70%, rgba(11,11,12,.2) 100%), linear-gradient(0deg, ${T.ink} 8%, rgba(11,11,12,0) 35%), linear-gradient(180deg, ${T.ink} 26%, rgba(11,11,12,0) 42%);"></div>`;
+<div style="position:absolute;inset:0;background:linear-gradient(90deg, ${T.ink} 45%, rgba(20,18,16,.6) 70%, rgba(20,18,16,.2) 100%), linear-gradient(0deg, ${T.ink} 8%, rgba(20,18,16,0) 35%), linear-gradient(180deg, ${T.ink} 26%, rgba(20,18,16,0) 42%);"></div>`;

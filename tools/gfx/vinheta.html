@@ -1,32 +1,43 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="gsap.min.js"></script>
-<!-- Vinheta de encerramento @personal.ricardopace (3,6 s). Render: node gfx/render.js gfx/vinheta.html 3.6 0 vinheta.mp4 -->
+<!-- Vinheta de encerramento (proporções da assinatura empilhada do Brandbook Rev02) @personal.ricardopace (3,6 s), assinatura empilhada do brandbook RP / Personal Trainer.
+     Render com som: python3 finaliza_reel.py --assets  (só imagem: node gfx/render.js gfx/vinheta.html 3.6 0 vinheta.mp4) -->
 <style>
-#sw{position:absolute;left:0;top:820px;width:1080px;height:280px;background:#FF6A00;transform-origin:left center}
-#w{position:absolute;top:640px;left:0;right:0;text-align:center}
-.n{font-family:A;text-transform:uppercase;font-size:250px;line-height:.92;letter-spacing:.01em}
-#ln{width:620px;height:12px;background:#FF6A00;margin:44px auto 40px;transform-origin:center}
-#sub{font-size:44px;letter-spacing:.32em;color:#F7F7F5;padding-left:.32em}
-#cref{font-size:32px;letter-spacing:.18em;color:#A6A6AB;font-weight:600;margin-top:26px}
-#at{position:absolute;bottom:330px;left:0;right:0;text-align:center;font-size:38px;color:#FF6A00}
+#sw{position:absolute;left:0;top:760px;width:1080px;height:300px;background:#FF650F;transform-origin:left center}
+#w{position:absolute;top:560px;left:0;right:0;text-align:center}
+#rp{position:relative;width:560px;height:297px;margin:0 auto}
+#rp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rp .l{fill:#F7F4EE}#rp .t{fill:#FF650F}
+#nm{font-family:A;text-transform:uppercase;font-size:154px;line-height:.8;letter-spacing:.01em;margin-top:34px}
+#ln{width:120px;height:8px;background:#FF650F;margin:44px auto 0;transform-origin:center}
+#sub{font-size:37px;font-weight:700;letter-spacing:.3em;padding-left:.3em;margin-top:34px}
+#cref{font-size:30px;letter-spacing:.18em;color:#A8A39A;font-weight:700;margin-top:34px}
+#at{position:absolute;bottom:330px;left:0;right:0;text-align:center;font-size:38px;color:#FF650F}
 #fl{position:absolute;inset:0;background:#FFF;opacity:0}
-#bk{position:absolute;inset:0;background:#0B0B0C;opacity:0}
+#bk{position:absolute;inset:0;background:#141210;opacity:0}
 </style></head><body><div class="bg"></div><div class="grid"></div>
 <div id="sw"></div>
-<div id="w"><div class="n" id="n1">Ricardo</div><div class="n o" id="n2">Pace</div>
-<div id="ln"></div><div id="sub">CIÊNCIA E TREINAMENTO</div><div id="cref">CREF 014626-G/MG</div></div>
+<div id="w">
+ <div id="rp"><svg viewBox="0 0 477 253" aria-hidden="true">
+  <path class="l" id="r" d="M63 0H217C260 0 289 32 289 78C289 126 255 160 206 160L266 253H202L135 160H107L68 253H0L65 106H202C218 106 229 95 229 80C229 65 218 54 204 54H63Z"/>
+  <path class="l" id="p" d="M264 0H401C444 0 477 35 477 80C477 126 444 161 402 161H320V253H263V155C280 142 291 124 297 106H387C403 106 415 94 415 80C415 65 404 54 388 54H299C294 32 282 13 264 0Z"/>
+  <path class="t" id="tri" d="M198 247L232 203L266 253H202Z"/></svg></div>
+ <div id="nm">Ricardo Pace</div><div id="sub">PERSONAL TRAINER</div><div id="ln"></div><div id="cref">CREF 014626-G/MG</div>
+</div>
 <div id="at">@personal.ricardopace</div><div id="fl"></div><div id="bk"></div>
 <script>
 const tl=gsap.timeline({paused:true});
 tl.fromTo('#sw',{scaleX:0},{scaleX:1,duration:.22,ease:'power3.in'},0)
  .to('#sw',{scaleX:0,transformOrigin:'right center',duration:.22,ease:'power3.out'},.24)
- .from('#n1',{scale:2.4,opacity:0,filter:'blur(18px)',duration:.32,ease:'power4.out'},.3)
- .to('#fl',{opacity:.55,duration:.04},.6).to('#fl',{opacity:0,duration:.18},.64)
- .from('#n2',{scale:2.4,opacity:0,filter:'blur(18px)',duration:.32,ease:'power4.out'},.62)
- .to('#w',{x:10,duration:.04,yoyo:true,repeat:3},.92)
- .from('#ln',{scaleX:0,duration:.4,ease:'power3.out'},1.0)
+ .from('#r',{x:-260,opacity:0,duration:.3,ease:'power4.out'},.3)
+ .from('#p',{x:260,opacity:0,duration:.3,ease:'power4.out'},.3)
+ .from('#tri',{y:-120,opacity:0,duration:.22,ease:'power2.in'},.56)
+ .to('#fl',{opacity:.5,duration:.04},.78).to('#fl',{opacity:0,duration:.18},.82)
+ .to('#w',{x:10,duration:.04,yoyo:true,repeat:3},.78)
+ .from('#nm',{y:40,opacity:0,filter:'blur(14px)',duration:.4,ease:'power3.out'},.95)
  .from('#sub',{y:30,opacity:0,letterSpacing:'.6em',duration:.45,ease:'power3.out'},1.2)
- .from('#cref',{opacity:0,duration:.35},1.5)
- .from('#at',{y:30,opacity:0,duration:.35,ease:'power3.out'},1.65)
+ .from('#ln',{scaleX:0,duration:.4,ease:'power3.out'},1.45)
+ .from('#cref',{opacity:0,duration:.35},1.6)
+ .from('#at',{y:30,opacity:0,duration:.35,ease:'power3.out'},1.75)
  .to('#bk',{opacity:1,duration:.3},(window.DUR||3.6)-.3)
  .to({},{duration:0.01},window.DUR||3.6);window.tl=tl;
 </script></body></html>
