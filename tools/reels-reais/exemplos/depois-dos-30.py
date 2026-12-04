@@ -19,10 +19,10 @@ cues=[(h(2.6),h(3.35),"todo ano"),(h(3.45),hd,"mesmo sem *perceber*"),
  (b(15.75),b(16.6),"mas fica calmo"),(b(16.7),hd+bd,"isso dá pra *reverter*"),
  (c(0.65),c(2.0),"passou dos *30*"),(c(2.0),c(3.0),"e quer começar"),(c(3.0),c(4.6),"do *jeito certo*?"),
  (c(5.0),c(5.9),"envia a palavra"),(c(5.9),c(7.0),"*treino* no direct"),(c(7.0),T,"que eu te respondo")]
-O="\\c&H00006AFF&"; W="\\c&H00FFFFFF&"
+O="\\c&H000F65FF&"; W="\\c&H00FFFFFF&"
 POPB="\\fscx50\\fscy50\\t(0,150,\\fscx108\\fscy108)\\t(150,230,\\fscx100\\fscy100)"
 box=lambda y,hh: "{\\an7\\pos(80,%d)\\p1\\fad(120,120)}m 0 0 l 920 0 920 %d 0 %d{\\p0}"%(y,hh,hh)
-item=lambda y,txt: "{\\an7\\pos(130,%d)\\fs100\\fad(80,0)}{\\fnDejaVu Sans%s}↓ {\\fnAnton%s}%s"%(y,O,W,txt)
+item=lambda y,txt: "{\\an7\\pos(130,%d)\\fs100\\fad(80,0)}{\\fnDejaVu Sans%s}↓ {\\fnOpen Sans Condensed%s}%s"%(y,O,W,txt)
 ov=[(0.12,hd,"{\\an8\\pos(540,300)%s}DEPOIS DOS {%s}30"%(POPB,O),2,"Big"),
  (h(1.45),hd,"{\\an8\\pos(540,470)\\fs125%s}VOCÊ PERDE {%s}MÚSCULO"%(POPB,O),2,"Big"),
  (b(3.55),b(7.3),box(280,450),1,"Box"),

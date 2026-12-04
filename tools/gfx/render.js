@@ -1,6 +1,7 @@
 // node render.js page.html dur a0 out.mp4
 const [,, page, dur, a0, out] = process.argv;
-const puppeteer = require('/home/claude/carrossel-30mais/node_modules/puppeteer');
+// puppeteer: NODE_MODS (pasta com node_modules) ou o node_modules de tools/carrossel (npm i puppeteer lá).
+const puppeteer = require(require('path').join(process.env.NODE_MODS || require('path').join(__dirname, '../carrossel'), 'node_modules/puppeteer'));
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 (async () => {
   const dir = fs.mkdtempSync('/tmp/gfx-'); const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--allow-file-access-from-files'] });

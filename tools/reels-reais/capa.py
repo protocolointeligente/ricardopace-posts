@@ -1,4 +1,5 @@
-"""Capa chamativa do Reel (1080×1920) no padrão Pace: Anton, branco + laranja #FF6A00, etiqueta de chamada.
+"""Capa chamativa do Reel (1080×1920) no padrão do brandbook (brand/): Open Sans Condensed Bold,
+branco + laranja #FF650F, etiqueta de chamada em Liberation Sans Bold.
 
 Uso: python3 tools/reels-reais/capa.py capa.json
   capa.json: {"frame": "video.mov", "at": 2.0, "out": "capa.png", "pill": "MITO OU VERDADE?",
@@ -15,15 +16,16 @@ grava também <out>-grade.jpg com esse recorte para conferir.
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
-COR = {"branco": (255, 255, 255), "laranja": (255, 106, 0)}
-BK = (11, 11, 12)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "brand"))
+import brand  # identidade: brand/tokens.json (Brandbook RP / Personal Trainer)
+COR = {"branco": (255, 255, 255), "laranja": brand.rgb(brand.COR["laranja"])}
+BK = brand.rgb(brand.COR["preto"])
 TM = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,"
       "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,scale=1080:1920")  # mesmo HDR→SDR do build.py
 
 C = json.load(open(sys.argv[1]))
-anton = lambda s: ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), s)
-inter = lambda s: ImageFont.truetype(os.path.join(FONTS, "Inter-Black.ttf"), s)
+titulo = lambda s: ImageFont.truetype(brand.FONTE_TITULO, s)
+texto = lambda s: ImageFont.truetype(brand.FONTE_TEXTO_BOLD, s)
 
 if C["frame"].lower().endswith((".jpg", ".jpeg", ".png")):
     from PIL import ImageOps
@@ -61,13 +63,13 @@ d.rectangle([0, 0, 1080, 14], fill=COR["laranja"])
 y = 420 if TOPO else 880
 d_pill = C.get("pill")
 if d_pill:
-    pf = inter(46); tw = d.textlength(d_pill, font=pf); px = (1080 - tw) / 2
+    pf = texto(46); tw = d.textlength(d_pill, font=pf); px = (1080 - tw) / 2
     d.rounded_rectangle([px - 34, y - 120, px + tw + 34, y - 40], radius=40, fill=COR["laranja"])
     d.text((540, y - 80), d_pill, font=pf, fill=BK, anchor="mm")
 for text, cor, size in C["lines"]:
-    while d.textlength(text, font=anton(size)) > 960:
+    while d.textlength(text, font=titulo(size)) > 960:
         size -= 4
-    f = anton(size)
+    f = titulo(size)
     sh = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     ImageDraw.Draw(sh).text((546, y + 8), text, font=f, fill=(0, 0, 0, 190), anchor="ma")
     sh = sh.filter(ImageFilter.GaussianBlur(8)); im.paste(sh, (0, 0), sh)
@@ -76,7 +78,7 @@ for text, cor, size in C["lines"]:
     y += int(size * 1.13)
 if y > 1600:
     print(f"aviso: o texto termina em y={y}, abaixo da área segura da grade (1600); reduza os tamanhos")
-d.text((540, 1625), C.get("handle", "@personal.ricardopace"), font=inter(36), fill=(220, 220, 220), anchor="mm")
+d.text((540, 1625), C.get("handle", "@personal.ricardopace"), font=texto(36), fill=(220, 220, 220), anchor="mm")
 im.save(C["out"])
 im.crop((0, 240, 1080, 1680)).resize((360, 480)).save(C["out"].rsplit(".", 1)[0] + "-grade.jpg")
 print("ok ->", C["out"])

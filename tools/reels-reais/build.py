@@ -1,10 +1,10 @@
-"""Reel com gravação real: cortes + zoom alternado + legendas (Anton) + barra de progresso + vinheta no fim.
+"""Reel com gravação real: cortes + zoom alternado + legendas (Open Sans Condensed, brandbook) + barra de progresso + vinheta no fim.
 
 Uso: python3 tools/reels-reais/build.py spec.json   (gera <name>-sem-trilha.mp4 e <name>-com-trilha.mp4 ao lado do spec)
 
 spec.json:
   name        nome dos arquivos de saída
-  segments    [{src, start, end, zooms:[[t_rel, z], ...], speed?, dim?, sdr?}]  (sdr: true = fonte já em SDR, ex. foto) ou {bg:"0x0B0B0C", start:0, end:dur} (cena gráfica)
+  segments    [{src, start, end, zooms:[[t_rel, z], ...], speed?, dim?, sdr?}]  (sdr: true = fonte já em SDR, ex. foto) ou {bg:"0x141210", start:0, end:dur} (cena gráfica)
   cues        [{t, end, text}] legendas no tempo final; *palavra* = destaque laranja
   overlays    [{t, end, ass, layer?, style?}] eventos ASS crus (Big, Small, Box)
   voice       (opcional) WAV de voz gravada à parte; o áudio dos clipes é descartado
@@ -23,8 +23,11 @@ OUT = os.path.dirname(os.path.abspath(sys.argv[1]))
 TMP = os.path.join(OUT, "tmp_" + S["name"]); os.makedirs(TMP, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))          # tools/reels-reais
 TOOLS = os.path.dirname(HERE)                               # tools
-FONTS = os.path.join(HERE, "fonts")                         # Anton e Inter (SIL OFL), em TTF para o libass
-ORANGE = "&H00006AFF&"  # #FF6A00 (tema pace, themes.mjs) em BGR do ASS
+sys.path.insert(0, os.path.join(os.path.dirname(TOOLS), "brand"))
+import brand                                                # identidade: brand/tokens.json (Brandbook RP / Personal Trainer)
+FONTS = brand.FONTS_DIR                                     # Open Sans Condensed Bold + Liberation Sans (SIL OFL), em TTF para o libass
+ORANGE = brand.ass(brand.COR["laranja"])                    # #FF650F em BGR do ASS
+TIT, TXT = brand.FAMILIA_TITULO, brand.FAMILIA_TEXTO
 TM = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"  # iPhone HDR (HLG/BT.2020) -> SDR BT.709
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
@@ -101,6 +104,7 @@ for c in S["cues"]:
     ev.append(f"Dialogue: 1,{ts(c['t'])},{ts(c['end'])},Cap,,0,0,0,,{POP}{hl(c['text'].upper())}")
 for o in S.get("overlays", []):
     ev.append(f"Dialogue: {o.get('layer', 2)},{ts(o['t'])},{ts(o['end'])},{o.get('style', 'Big')},,0,0,0,,{o['ass']}")
+BOX = brand.ass(brand.COR["preto"], 0x40)
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -110,10 +114,10 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Anton,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,3,2,90,90,460,1
-Style: Big,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,8,4,8,80,80,330,1
-Style: Small,Inter,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,3,2,8,80,80,330,1
-Style: Box,Anton,10,&H400B0B0C,&H400B0B0C,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Cap,{TIT},112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,460,1
+Style: Big,{TIT},150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,8,4,8,80,80,330,1
+Style: Small,{TXT},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,3,2,8,80,80,330,1
+Style: Box,{TIT},10,{BOX},{BOX},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -123,7 +127,7 @@ open(f"{TMP}/subs.ass", "w").write(ass)
 # 3) queima legendas + barra de progresso (laranja, 10 px no topo)
 burned = f"{TMP}/burned.mp4"
 run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", body,
-     "-f", "lavfi", "-i", f"color=c=0xFF6A00:s={W}x10:r={FPS}",
+     "-f", "lavfi", "-i", f"color=c={brand.ffmpeg(brand.COR['laranja'])}:s={W}x10:r={FPS}",
      "-filter_complex",
      f"[0:v]ass={TMP}/subs.ass:fontsdir={FONTS}[s];[s][1:v]overlay=x='-W+W*t/{T:.3f}':y=0:shortest=1[v]",
      "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", *TAGS, "-pix_fmt", "yuv420p",

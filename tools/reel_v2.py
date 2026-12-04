@@ -76,9 +76,9 @@ for(const c of caps){{
  @font-face{{font-family:A;src:url('file://${{F}}/anton/files/anton-latin-400-normal.woff2')}}
  html,body{{margin:0;background:transparent;width:{W}px;height:700px}}
  .c{{position:absolute;left:60px;right:60px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;
- font-family:A;font-size:118px;line-height:1.02;text-transform:uppercase;color:#F7F7F5;
- -webkit-text-stroke:3px #0B0B0C;paint-order:stroke fill;text-shadow:0 6px 0 #0B0B0C,0 10px 30px rgba(0,0,0,.65)}}
- .o{{color:#FF6A00}}</style></head><body><div class="c"><div>${{c.html}}</div></div></body></html>`);
+ font-family:A;font-size:118px;line-height:1.02;text-transform:uppercase;color:#F7F4EE;
+ -webkit-text-stroke:3px #141210;paint-order:stroke fill;text-shadow:0 6px 0 #141210,0 10px 30px rgba(0,0,0,.65)}}
+ .o{{color:#FF650F}}</style></head><body><div class="c"><div>${{c.html}}</div></div></body></html>`);
  await p.goto('file://{work}/cap.html',{{waitUntil:'load'}});
  await p.evaluate(()=>document.fonts.ready);
  await p.screenshot({{path:c.png,omitBackground:true}});}}

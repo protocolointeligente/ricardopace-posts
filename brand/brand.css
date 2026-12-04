@@ -1,0 +1,18 @@
+/* Identidade @personal.ricardopace — Brandbook RP / Personal Trainer (04/12/2026).
+   Fonte única de fontes e cores para as páginas HTML (gfx, stories, carrossel).
+   Os valores espelham brand/tokens.json. */
+@font-face{font-family:'Open Sans Condensed';font-weight:700;src:url('fonts/OpenSansCondensed-Bold.ttf') format('truetype')}
+@font-face{font-family:'Liberation Sans';font-weight:400;src:url('fonts/LiberationSans-Regular.ttf') format('truetype')}
+@font-face{font-family:'Liberation Sans';font-weight:700;src:url('fonts/LiberationSans-Bold.ttf') format('truetype')}
+:root{
+  --rp-preto:#141210;--rp-preto2:#1C1A17;--rp-preto3:#2B2824;
+  --rp-laranja:#FF650F;--rp-branco:#F7F4EE;--rp-cinza:#A8A39A;--rp-cinza-escuro:#5F5A52;
+  --rp-titulo:'Open Sans Condensed',sans-serif;--rp-texto:'Liberation Sans',Arial,sans-serif;
+}
+/* Assinatura em HTML: <div class="rp-ass"><svg class="rp-mono">…</svg><div><div class="rp-nome">RICARDO PACE</div><div class="rp-desc">PERSONAL TRAINER</div></div></div>
+   O monograma vem de brand/kit/logos (SVG). .l = letras (cor do texto), .t = triângulo (laranja). */
+.rp-ass{display:flex;align-items:center;gap:.3em}
+.rp-mono{display:block;height:1.2em;width:auto}
+.rp-mono .l{fill:currentColor}.rp-mono .t{fill:var(--rp-laranja)}
+.rp-nome{font-family:var(--rp-titulo);font-weight:700;line-height:.95;letter-spacing:.01em}
+.rp-desc{font-family:var(--rp-texto);font-weight:700;font-size:.34em;letter-spacing:.28em;margin-top:.12em}

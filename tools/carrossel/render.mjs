@@ -13,11 +13,14 @@ const puppeteer = require("puppeteer");
 const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) =>
   fs.existsSync(p)
 );
+// Fontes do brandbook, versionadas em brand/fonts (não dependem de npm).
+const FONTS = path.resolve(HERE, "../../brand/fonts");
 const font = (fam, file, w) =>
-  `@font-face{font-family:'${fam}';font-weight:${w};src:url('file://${HERE}/node_modules/@fontsource/${file}') format('woff2');}`;
+  `@font-face{font-family:'${fam}';font-weight:${w};src:url('file://${FONTS}/${file}') format('truetype');}`;
 const fontCss = [
-  font("Anton", "anton/files/anton-latin-400-normal.woff2", 400),
-  ...[400, 500, 600, 700, 800, 900].map((w) => font("Inter", `inter/files/inter-latin-${w}-normal.woff2`, w)),
+  font("Open Sans Condensed", "OpenSansCondensed-Bold.ttf", 700),
+  font("Liberation Sans", "LiberationSans-Regular.ttf", 400),
+  font("Liberation Sans", "LiberationSans-Bold.ttf", 700),
 ].join("");
 
 const { slides } = JSON.parse(fs.readFileSync(input, "utf-8"));

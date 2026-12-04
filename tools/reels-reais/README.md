@@ -16,7 +16,7 @@ Estrutura igual à dos outros Reels: **gancho → conteúdo → CTA → vinheta*
 | `capa.py` | Capa 1080×1920 no padrão Pace, com texto dentro do recorte 3:4 da grade (frame de vídeo ou foto; título embaixo ou no alto) |
 | `kb.py` | Foto -> clipe com zoom lento (Ken Burns), para quando não há vídeo da cena |
 | `trilha.py` | Trilha sintetizada (sem direitos de terceiros) para a versão com trilha |
-| `fonts/` | Anton e Inter Black em TTF (SIL OFL), lidas pelo libass e pela capa |
+| `../../brand/` | Identidade do brandbook (cores, Open Sans Condensed Bold e Liberation Sans em TTF), lida pelo libass e pela capa via `brand.py` |
 | `exemplos/` | Os dois primeiros Reels aprovados (29/11/2026), reproduzíveis |
 
 ## Instalação
@@ -59,7 +59,7 @@ FFmpeg precisa ter `zscale` e `libass`. A fonte DejaVu Sans (setas ↓ e ✓ ✗
 - **Pausas dentro da frase.** Com música ao fundo, cortar pausas internas come palavras ("é **de** 3 a 8%").
   Corte só nas pontas, ou confirme transcrevendo.
 - **Repetição.** Se o gancho e a fala começam com a mesma frase, corte a da fala.
-- **Legendas:** Anton caixa alta, até 3 palavras por bloco, destaque `*palavra*` em laranja, faixa de
+- **Legendas:** Open Sans Condensed Bold caixa alta (brandbook), até 3 palavras por bloco, destaque `*palavra*` em laranja, faixa de
   y 1300–1470. Overlays na faixa de y 280–720. Referência curta na tela quando citar estudo.
 - **CTA:** "MANDA TREINO NO DIRECT" pulsando no fim; a vinheta fecha.
 - **Entrega:** versão sem trilha (para música do Instagram) e com trilha sintetizada, capa PNG e legenda do post.

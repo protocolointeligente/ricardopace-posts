@@ -6,7 +6,7 @@ U = os.environ.get("RAW", "brutos") + "/"
 segs=[{"src":U+"IMG_1700.mov","start":0.0,"end":4.60,"zooms":[[0,1.0],[2.3,1.15]]},
  {"src":U+"IMG_1701.mov","start":0.0,"end":6.95,"zooms":[[0,1.0],[3.3,1.15]]},
  {"src":U+"IMG_1700.mov","start":4.60,"end":7.50,"zooms":[[0,1.2]]},
- {"bg":"0x0B0B0C","start":0,"end":17.55},
+ {"bg":"0x141210","start":0,"end":17.55},
  {"src":U+"IMG_1700.mov","start":0,"end":5.85,"speed":0.855,"zooms":[[0,1.1]],"_s":7.5},
  {"src":U+"IMG_1701.mov","start":6.95,"end":16.85,"zooms":[[0,1.0],[7.1,1.15]]}]
 # segmento com speed: start real = 7.5, duração de saída 5.85
@@ -31,7 +31,7 @@ for a,b,txt in ph:
         d=(b-a)*l/tot; cues.append({"t":round(t,2),"end":round(t+d+0.12,2),"text":" ".join(bl)}); t+=d
 for i in range(len(cues)-1):  # sem sobreposição
     cues[i]["end"]=min(cues[i]["end"],cues[i+1]["t"])
-O="\\c&H00006AFF&"; W="\\c&H00FFFFFF&"
+O="\\c&H000F65FF&"; W="\\c&H00FFFFFF&"
 POP="\\fscx50\\fscy50\\t(0,150,\\fscx108\\fscy108)\\t(150,230,\\fscx100\\fscy100)"
 def t8(x,y,fs,txt,extra=""): return "{\\an8\\pos(%d,%d)\\fs%d%s}%s"%(x,y,fs,extra,txt)
 box=lambda x,y,w,h: "{\\an7\\pos(%d,%d)\\p1\\fad(120,120)}m 0 0 l %d 0 %d %d 0 %d{\\p0}"%(x,y,w,w,h,h)
@@ -53,10 +53,10 @@ A(12.4,14.45,t8(540,510,96,"AO LONGO DO DIA","\\fad(80,0)"))
 A(14.57,17.6,t8(540,520,140,"DIVERSOS {%s}ESTUDOS"%O,POP))
 A(15.6,17.6,t8(540,700,70,"COMPARARAM","\\fad(100,0)"))
 A(17.71,28.55,t8(540,330,110,"{%s}2{%s} GRUPOS"%(O,W),POP))
-A(18.70,28.55,box(70,520,450,330).replace("\\p1","\\p1\\1c&H1D1A1A&\\1a&H00&\\bord4\\3c&H00006AFF&"),1,"Box")
+A(18.70,28.55,box(70,520,450,330).replace("\\p1","\\p1\\1c&H171A1C&\\1a&H00&\\bord4\\3c&H000F65FF&"),1,"Box")
 A(18.77,28.55,t8(295,560,110,"JEJUM",POP))
 A(19.4,28.55,t8(295,720,40,"cardio sem comer","\\c&H00CCCCCC&\\fad(80,0)"),2,"Small")
-A(20.35,28.55,box(560,520,450,330).replace("\\p1","\\p1\\1c&H1D1A1A&\\1a&H00&\\bord4\\3c&H00FFFFFF&"),1,"Box")
+A(20.35,28.55,box(560,520,450,330).replace("\\p1","\\p1\\1c&H171A1C&\\1a&H00&\\bord4\\3c&H00FFFFFF&"),1,"Box")
 A(20.42,28.55,t8(785,560,95,"ALIMENTADO",POP))
 A(21.1,28.55,t8(785,720,40,"comeu antes","\\c&H00CCCCCC&\\fad(80,0)"),2,"Small")
 A(25.17,28.55,t8(540,930,78,"{%s}MESMA{%s} DIETA · {%s}MESMAS{%s} CALORIAS"%(O,W,O,W),"\\fad(100,0)"))
@@ -66,8 +66,8 @@ A(30.3,32.0,t8(540,760,72,"PERDA DE GORDURA PRATICAMENTE IGUAL","\\fad(100,0)"))
 A(30.3,32.0,t8(540,880,36,"Schoenfeld et al., 2014 · J Int Soc Sports Nutr · doi 10.1186/s12970-014-0054-7","\\c&H00BBBBBB&\\fad(100,0)"),2,"Small")
 # prática
 A(32.05,37.85,box(80,280,920,300),1,"Box")
-A(32.1,37.85,"{\\an7\\pos(120,305)\\fs88\\fad(80,0)}{\\fnDejaVu Sans\\b1\\c&H00FFFFFF&}✓ {\\fnAnton\\b0}BEM EM JEJUM? {%s}OK"%O)
-A(35.11,37.85,"{\\an7\\pos(120,430)\\fs88\\fad(80,0)}{\\fnDejaVu Sans\\b1%s}✗ {\\fnAnton\\b0%s}FRACO? {%s}COME ANTES"%(O,W,O))
+A(32.1,37.85,"{\\an7\\pos(120,305)\\fs88\\fad(80,0)}{\\fnDejaVu Sans\\b1\\c&H00FFFFFF&}✓ {\\fnOpen Sans Condensed\\b0}BEM EM JEJUM? {%s}OK"%O)
+A(35.11,37.85,"{\\an7\\pos(120,430)\\fs88\\fad(80,0)}{\\fnDejaVu Sans\\b1%s}✗ {\\fnOpen Sans Condensed\\b0%s}FRACO? {%s}COME ANTES"%(O,W,O))
 # CTA
 A(37.96,44.95,t8(540,320,130,"CARDIO {%s}AJUSTADO"%O,POP))
 A(38.8,44.95,t8(540,480,96,"PRA SUA REALIDADE","\\fad(80,0)"))
