@@ -1,0 +1,152 @@
+[
+ {
+  "file": "2026-12-07-story-carrossel/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-07-descanso-series/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Quanto <span class=o>descansar</span> entre as séries?",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
+  "top": true
+ },
+ {
+  "file": "2026-12-08-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-09.jpg",
+  "tag": "PERGUNTA RÁPIDA",
+  "title": "Você sente que <span class=o>perdeu força</span> depois dos 30?",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>NÃO SEI</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-08-story-post/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-08-bf-termina-amanha/01.jpg",
+  "tag": "BLACK FRIDAY",
+  "title": "Termina <span class=o>amanhã</span>",
+  "cta": "Responde <b>TREINO</b> aqui e garante R$ 199,90",
+  "arrow": "",
+  "top": true
+ },
+ {
+  "file": "2026-12-09-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-11.jpg",
+  "tag": "ME CONTA",
+  "title": "Você já fez <span class=o>cardio em jejum?</span>",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>FAÇO SEMPRE</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-09-story-post/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-09-meia-repeticao/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Meia repetição <span class=o>faz crescer?</span>",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
+  "top": true
+ },
+ {
+  "file": "2026-12-10-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-06.jpg",
+  "tag": "PERGUNTA RÁPIDA",
+  "title": "Com que frequência você <span class=o>se pesa?</span>",
+  "cta": "Responde aqui: <b>TODO DIA</b>, <b>1X POR SEMANA</b> ou <b>QUASE NUNCA</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-10-story-consultoria/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-07.jpg",
+  "tag": "TREINA HÁ ANOS?",
+  "title": "Treina, se esforça… e o corpo <span class=o>não muda?</span>",
+  "cta": "Talvez não seja falta de esforço",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-10-story-consultoria/02.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-12.jpg",
+  "title": "Falta um <span class=o>plano feito pra você.</span>",
+  "sub": "Não a ficha genérica. Um treino que cabe na <b>sua rotina</b> e no <b>seu objetivo</b>, em casa ou na academia."
+ },
+ {
+  "file": "2026-12-10-story-consultoria/03.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-05.jpg",
+  "title": "Prazer, <span class=o>Ricardo Pace</span>",
+  "sub": "Personal trainer (CREF 014626-G/MG), professor universitário e mestre em Educação Física. Treino com base em <b>ciência</b>, não em moda."
+ },
+ {
+  "file": "2026-12-10-story-consultoria/04.jpg",
+  "bg": "",
+  "tag": "CONSULTORIA ONLINE",
+  "title": "O que você <span class=o>recebe</span>",
+  "list": [
+   "Consulta de avaliação",
+   "Estratégia de treino e alimentação",
+   "Plano de treino no app",
+   "Plano alimentar",
+   "Suplementação, se precisar"
+  ]
+ },
+ {
+  "file": "2026-12-10-story-consultoria/05.jpg",
+  "bg": "",
+  "tag": "CONSULTORIA ONLINE",
+  "title": "<span class=o>R$ 249,90</span>/mês",
+  "sub": "Dúvidas e ajustes pelo <b>WhatsApp</b>. Mercado Pago ou Pix.",
+  "cta": "Responde <b>TREINO</b> aqui que eu te explico como funciona",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-11-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-08.jpg",
+  "tag": "ME CONTA",
+  "title": "Qual <span class=o>tríceps</span> você mais faz?",
+  "cta": "Responde aqui: <b>POLIA</b>, <b>FRANCÊS</b> ou <b>TESTA</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-11-story-post/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-11-semana-corrida/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Semana corrida? <span class=o>Não perca o que ganhou</span>",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
+  "top": true
+ },
+ {
+  "file": "2026-12-12-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-10.jpg",
+  "tag": "PERGUNTA RÁPIDA",
+  "title": "Você <span class=o>alonga</span> antes de treinar?",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>ÀS VEZES</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-12-story-post/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-12-aquecimento/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Aquecimento <span class=o>que vale</span>",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
+  "top": true
+ },
+ {
+  "file": "2026-12-13-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-12.jpg",
+  "tag": "ME CONTA",
+  "title": "Na sua academia tem <span class=o>flexora sentada?</span>",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>NÃO SEI</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-13-story-post/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-13-maquina-peso-livre/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Máquina ou peso livre: <span class=o>qual faz crescer mais?</span>",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
+  "top": true
+ }
+]
