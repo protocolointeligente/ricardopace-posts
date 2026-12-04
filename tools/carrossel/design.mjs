@@ -165,3 +165,7 @@ export const coverPhoto = (src = T.photo) => `
 export const ctaPhoto = (src = T.photo) => `
 <div style="position:absolute;right:-120px;bottom:0;width:620px;height:1000px;background:url('${src}') center top/cover no-repeat;opacity:.55;"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(90deg, ${T.ink} 45%, rgba(20,18,16,.6) 70%, rgba(20,18,16,.2) 100%), linear-gradient(0deg, ${T.ink} 8%, rgba(20,18,16,0) 35%), linear-gradient(180deg, ${T.ink} 26%, rgba(20,18,16,0) 42%);"></div>`;
+
+// Centraliza o conteúdo de um slide interno no espaço entre o cabeçalho e o rodapé (evita vão vazio embaixo).
+export const middle = (html) =>
+  `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:170px;">${html}</div>`;

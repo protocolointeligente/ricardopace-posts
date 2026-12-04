@@ -1,0 +1,48 @@
+[
+  {
+    "dir": "2026-12-08-bf-termina-amanha",
+    "tag": "BLACK FRIDAY",
+    "title": "Termina <o>amanhã</o>",
+    "items": [
+      "De R$ 249,90 por <o>R$ 199,90</o> por mês",
+      "Avaliação e <o>plano de treino</o>",
+      "Estratégia e <o>plano alimentar</o>",
+      "Suplementação <o>só se precisar</o>"
+    ],
+    "share": "Manda pra quem <o>tá esperando janeiro</o> pra começar.",
+    "ref": "Valor de Black Friday da consultoria, válido até 09/12/2026.",
+    "cta": "Quer garantir? Manda <b class=\"o\">TREINO</b> no direct.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-05.jpg",
+    "pos": "50% 20%"
+  },
+  {
+    "dir": "2026-12-10-alem-da-balanca",
+    "tag": "PROGRESSO",
+    "title": "Além da <o>balança</o>",
+    "items": [
+      "Cintura <o>diminuindo</o> na fita",
+      "Carga <o>subindo</o> no caderno",
+      "Roupa <o>vestindo diferente</o>",
+      "Foto 1x por mês, <o>mesma luz</o>"
+    ],
+    "share": "Manda pra quem <o>vive brigando</o> com a balança.",
+    "ref": "Ross et al., Nat Rev Endocrinol 2020 (doi 10.1038/s41574-019-0310-7): a cintura conta uma história que o peso sozinho não conta.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-10.jpg",
+    "pos": "50% 20%"
+  },
+  {
+    "dir": "2026-12-12-aquecimento",
+    "tag": "ANTES DA SÉRIE PESADA",
+    "title": "Aquecimento <o>que vale</o>",
+    "items": [
+      "5 min de <o>bike ou esteira</o> leve",
+      "Mobilidade <o>do que vai treinar</o>",
+      "1 série <o>leve</o> do 1º exercício",
+      "1 ou 2 séries <o>subindo a carga</o>"
+    ],
+    "share": "Manda pra quem <o>chega e já pega pesado</o>.",
+    "ref": "Fradkin et al., J Strength Cond Res 2010 (doi 10.1519/JSC.0b013e3181c643a0): 32 estudos; o aquecimento melhorou o desempenho em 79% dos critérios.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-09.jpg",
+    "pos": "40% 0%"
+  }
+]
