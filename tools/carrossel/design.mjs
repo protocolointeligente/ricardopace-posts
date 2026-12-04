@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Design system do @personal.ricardopace (Brandbook RP / Personal Trainer). Fonte única de tokens, CSS e componentes.
 
 export const TOKENS = {
@@ -31,13 +32,9 @@ export const BASE_CSS = `
 .accent .o{color:${T.white};}
 .pad{position:absolute;inset:0;padding:72px 72px 0 72px;display:flex;flex-direction:column;}
 .top{display:flex;align-items:center;justify-content:space-between;}
-.brand{display:flex;align-items:center;gap:16px;}
-.rp{height:52px;width:auto;display:block;}
-.rp .l{fill:currentColor;}
-.rp .t{fill:${T.orange};}
-.accent .rp .t{fill:${T.ink};}
-.bn{font-family:'Open Sans Condensed',sans-serif;font-weight:700;font-size:44px;line-height:.95;letter-spacing:.01em;}
-.bd{font-size:15px;font-weight:700;letter-spacing:.28em;margin-top:4px;}
+.brand{display:flex;align-items:center;}
+.rp-logo{display:block;height:58px;width:auto;}
+.accent .rp-logo .t{fill:${T.ink};}
 .count{font-family:'Open Sans Condensed',sans-serif;font-weight:700;font-size:46px;line-height:1;}
 .count b{font-weight:400;color:${T.orange};}
 .accent .count b{color:${T.white};}
@@ -58,9 +55,13 @@ export const BASE_CSS = `
 .accent .handle::after{background:${T.ink};}
 `;
 
-// Assinatura horizontal do brandbook (RP + nome + descritor). Monograma de brand/kit/logos.
-export const brandMark = () =>
-  `<div class="brand"><svg class="rp" viewBox="0 0 477 253" aria-hidden="true"><path class="l" d="M63 0H217C260 0 289 32 289 78C289 126 255 160 206 160L266 253H202L135 160H107L68 253H0L65 106H202C218 106 229 95 229 80C229 65 218 54 204 54H63Z"/><path class="l" d="M264 0H401C444 0 477 35 477 80C477 126 444 161 402 161H320V253H263V155C280 142 291 124 297 106H387C403 106 415 94 415 80C415 65 404 54 388 54H299C294 32 282 13 264 0Z"/><path class="t" d="M198 247L232 203L266 253H202Z"/></svg><div><div class="bn">${T.author}</div><div class="bd">${T.series}</div></div></div>`;
+// Assinatura horizontal do brandbook (Rev02), lida do kit em brand/kit/logos: o desenho é exatamente o do logo.
+// Letras em currentColor (seguem o tema do slide); triângulo laranja, preto no slide de destaque.
+const LOGO_SVG = readFileSync(new URL("../../brand/kit/logos/RP-personal-horizontal-escuro.svg", import.meta.url), "utf8")
+  .replace("<svg ", '<svg class="rp-logo" aria-label="RP Ricardo Pace Personal Trainer" ')
+  .replaceAll('fill="#F7F4EE"', 'fill="currentColor"')
+  .replaceAll('fill="#FF650F"', 'class="t" fill="#FF650F"');
+export const brandMark = () => `<div class="brand">${LOGO_SVG}</div>`;
 
 const header = (n, total) => `
 <div class="bar" style="width:${Math.round((n / total) * W)}px"></div>
