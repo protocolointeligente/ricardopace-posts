@@ -6,6 +6,28 @@ entra como camada por cima da gravação.
 
 Estrutura igual à dos outros Reels: **gancho → conteúdo → CTA → vinheta**.
 
+## Padrão aprovado (07/12/2026) — vale para todo Reel com vídeo dele
+
+Referência: Reel do Danielson Ferreira (personal) que o Ricardo mandou. Exemplo reproduzível: `exemplos/5-da-manha/`.
+
+- **Exposição da imagem:** vídeo em tela cheia o tempo todo. **Sem** palavras grandes, rótulos de exercício, gráficos
+  ou estudos por cima do vídeo (ciência, se houver, só na legenda do post).
+- **Abre com a capa por cima:** os primeiros ~2,3 s mostram a capa (etiqueta laranja + título grande Open Sans
+  Condensed, 1ª linha laranja) sobre a 1ª cena (`"intro": {"png", "dur"}` no spec; PNG de `capa.py` com
+  `"transparente": true`). Reenquadre a 1ª cena (zoom 1.2, `yfocus` 1.0) para o rosto ficar acima da etiqueta.
+  A legenda só começa depois da capa. A capa PNG do post é a mesma arte, sobre um frame do vídeo.
+- **Legenda "clean"** (`"capstyle": "clean"`): frase inteira em minúsculas, branca, Liberation Sans Bold, sombra suave
+  (sem contorno duro, sem caixa alta, sem pulo, sem destaque colorido), até 2 linhas, `capmargin` 440.
+  **Tamanho pela distância:** cena aberta (corpo inteiro) `fs` 64; close 54; abertura até 84.
+- **Assinatura uma vez:** "RICARDO PACE" + "PERSONAL TRAINER" em laranja, canto inferior esquerdo, ~2,5 s no início.
+- **Cor:** mesmo tratamento em todos os clipes (`eq` contraste 1.07/saturação 1.1 + `colorbalance` quente + vinheta),
+  aplicado ao gerar os cortes.
+- **Ritmo:** cortes de ~1,5–2,5 s, alternando cena aberta e close; zoom leve alternado (1.0/1.06).
+- **Fundo NÃO é desfocado** (testado e reprovado). Só o **rosto de terceiros** é borrado: `rostos.py` (YuNet + SFace)
+  reconhece o rosto dele por `refs.npy` (`rosto_ref.py`) e trata o maior rosto da cena como dele.
+- **Voz à parte:** 1.3x em fala motivacional/emocional; 1.5x em fala explicativa.
+- **Entrega:** com e sem trilha, capa PNG, legenda do post.
+
 ## Arquivos
 
 | Arquivo | Papel |
@@ -15,6 +37,8 @@ Estrutura igual à dos outros Reels: **gancho → conteúdo → CTA → vinheta*
 | `asr.py` | Transcrição local (Whisper small, sherpa-onnx) para achar takes, cortes e tempos de legenda |
 | `capa.py` | Capa 1080×1920 no padrão Pace, com texto dentro do recorte 3:4 da grade (frame de vídeo ou foto; título embaixo ou no alto) |
 | `kb.py` | Foto -> clipe com zoom lento (Ken Burns), para quando não há vídeo da cena |
+| `rostos.py` | Borra só o rosto de terceiros (quem passa ou treina atrás); o dele fica intacto |
+| `rosto_ref.py` | Gera `refs.npy` (assinatura do rosto dele) a partir de 4–8 frames de frente |
 | `trilha.py` | Trilha sintetizada (sem direitos de terceiros) para a versão com trilha |
 | `../../brand/` | Identidade do brandbook (cores, Open Sans Condensed Bold e Liberation Sans em TTF), lida pelo libass e pela capa via `brand.py` |
 | `exemplos/` | Os dois primeiros Reels aprovados (29/11/2026), reproduzíveis |
@@ -25,7 +49,17 @@ Estrutura igual à dos outros Reels: **gancho → conteúdo → CTA → vinheta*
 pip install --break-system-packages sherpa-onnx pillow numpy soundfile
 mkdir -p /home/claude/asr && curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C /home/claude/asr
 # vinheta: tools/gfx/vinheta.mp4 (a mesma dos outros Reels); o modelo do Whisper fica fora do repo
+
+# rostos (borrar terceiros): modelos do opencv_zoo, fora do repo
+mkdir -p /home/claude/modelos && cd /home/claude/modelos
+curl -sLO https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx && mv face_detection_yunet_2023mar.onnx yunet.onnx
+curl -sLO https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx && mv face_recognition_sface_2021dec.onnx sface.onnx
+pip install --break-system-packages opencv-python-headless
 ```
+
+Vídeo 4K HEVC do iPhone é lento de processar: gere antes um proxy SDR por clipe
+(`scale=1242:2208` + o mesmo tonemap do `build.py`) e marque os segmentos com `"sdr": true`.
+O conector do Drive só baixa até 10 MB: os brutos chegam anexados no chat.
 
 FFmpeg precisa ter `zscale` e `libass`. A fonte DejaVu Sans (setas ↓ e ✓ ✗) vem do sistema.
 

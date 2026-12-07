@@ -27,7 +27,10 @@ C = json.load(open(sys.argv[1]))
 titulo = lambda s: ImageFont.truetype(brand.FONTE_TITULO, s)
 texto = lambda s: ImageFont.truetype(brand.FONTE_TEXTO_BOLD, s)
 
-if C["frame"].lower().endswith((".jpg", ".jpeg", ".png")):
+TRANSP = C.get("transparente", False)  # camada RGBA só com degradê + título, para abrir o Reel com a capa por cima do vídeo
+if TRANSP:
+    im = None
+elif C["frame"].lower().endswith((".jpg", ".jpeg", ".png")):
     from PIL import ImageOps
     im = ImageOps.exif_transpose(Image.open(C["frame"])).convert("RGB")
     s = max(1080 / im.width, 1920 / im.height)
@@ -40,11 +43,12 @@ else:
                     "-frames:v", "1", "-vf", TM, frame], check=True)
     im = Image.open(frame).convert("RGB"); os.remove(frame)
 z = C.get("zoom", 1.0)
-if z != 1.0:
+if z != 1.0 and not TRANSP:
     im = im.resize((int(1080 * z), int(1920 * z)), Image.LANCZOS)
     x, y = (im.width - 1080) // 2, int((im.height - 1920) * C.get("yfocus", 0.0))
     im = im.crop((x, y, x + 1080, y + 1920))
-im = ImageEnhance.Contrast(im).enhance(1.08)
+if not TRANSP:
+    im = ImageEnhance.Contrast(im).enhance(1.08)
 
 # degradê escuro de baixo para cima: o texto fica legível sobre qualquer fundo
 TOPO = C.get("topo", False)
@@ -55,9 +59,13 @@ for y in range(1920):
     else:
         a = 0 if y < 560 else min(240, int((y - 560) / 700 * 240))
     g.putpixel((0, y), a)
-im = Image.composite(Image.new("RGB", (1080, 1920), BK), im, g.resize((1080, 1920)))
+if TRANSP:
+    im = Image.new("RGBA", (1080, 1920), BK + (0,)); im.putalpha(g.resize((1080, 1920)))
+else:
+    im = Image.composite(Image.new("RGB", (1080, 1920), BK), im, g.resize((1080, 1920)))
 d = ImageDraw.Draw(im)
-d.rectangle([0, 0, 1080, 14], fill=COR["laranja"])
+if not TRANSP:
+    d.rectangle([0, 0, 1080, 14], fill=COR["laranja"])
 
 # linhas empilhadas a partir de y 880, cada uma reduzida até caber em 960 px
 y = 420 if TOPO else 880
@@ -72,13 +80,17 @@ for text, cor, size in C["lines"]:
     f = titulo(size)
     sh = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     ImageDraw.Draw(sh).text((546, y + 8), text, font=f, fill=(0, 0, 0, 190), anchor="ma")
-    sh = sh.filter(ImageFilter.GaussianBlur(8)); im.paste(sh, (0, 0), sh)
+    sh = sh.filter(ImageFilter.GaussianBlur(8))
+    im = Image.alpha_composite(im, sh) if TRANSP else (im.paste(sh, (0, 0), sh) or im)
     d = ImageDraw.Draw(im)
     d.text((540, y), text, font=f, fill=COR[cor], anchor="ma", stroke_width=3, stroke_fill=BK)
     y += int(size * 1.13)
 if y > 1600:
     print(f"aviso: o texto termina em y={y}, abaixo da área segura da grade (1600); reduza os tamanhos")
-d.text((540, 1625), C.get("handle", "@personal.ricardopace"), font=texto(36), fill=(220, 220, 220), anchor="mm")
+if not TRANSP:
+    d.text((540, 1625), C.get("handle", "@personal.ricardopace"), font=texto(36), fill=(220, 220, 220), anchor="mm")
 im.save(C["out"])
+if TRANSP:
+    print("ok ->", C["out"]); sys.exit(0)
 im.crop((0, 240, 1080, 1680)).resize((360, 480)).save(C["out"].rsplit(".", 1)[0] + "-grade.jpg")
 print("ok ->", C["out"])

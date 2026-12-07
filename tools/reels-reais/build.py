@@ -100,8 +100,13 @@ def hl(text, color=ORANGE, base="&H00FFFFFF&"):
 
 POP = "{\\fscx70\\fscy70\\t(0,110,\\fscx106\\fscy106)\\t(110,180,\\fscx100\\fscy100)}"
 ev = []
+CLEAN = S.get("capstyle") == "clean"  # estilo "clean" (aprovado em 07/12): frase em minúsculas, sem pop nem caixa alta, sombra suave
 for c in S["cues"]:
-    ev.append(f"Dialogue: 1,{ts(c['t'])},{ts(c['end'])},Cap,,0,0,0,,{POP}{hl(c['text'].upper())}")
+    if CLEAN:
+        fs = "{\\fs%d}" % c["fs"] if c.get("fs") else ""
+        ev.append(f"Dialogue: 1,{ts(c['t'])},{ts(c['end'])},CapClean,,0,0,0,,{fs}{{\\fad(60,60)\\bord5\\3a&H60&\\blur7}}{hl(c['text'])}")
+    else:
+        ev.append(f"Dialogue: 1,{ts(c['t'])},{ts(c['end'])},Cap,,0,0,0,,{POP}{hl(c['text'].upper())}")
 for o in S.get("overlays", []):
     ev.append(f"Dialogue: {o.get('layer', 2)},{ts(o['t'])},{ts(o['end'])},{o.get('style', 'Big')},,0,0,0,,{o['ass']}")
 BOX = brand.ass(brand.COR["preto"], 0x40)
@@ -115,6 +120,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{TIT},112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,460,1
+Style: CapClean,{TXT},56,&H00FFFFFF,&H00FFFFFF,&H90000000,&H80000000,-1,0,0,0,100,100,0,0,1,2.5,2,2,140,140,{S.get("capmargin", 470)},1
 Style: Big,{TIT},150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,8,4,8,80,80,330,1
 Style: Small,{TXT},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,3,2,8,80,80,330,1
 Style: Box,{TIT},10,{BOX},{BOX},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
@@ -128,8 +134,11 @@ open(f"{TMP}/subs.ass", "w").write(ass)
 burned = f"{TMP}/burned.mp4"
 run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", body,
      "-f", "lavfi", "-i", f"color=c={brand.ffmpeg(brand.COR['laranja'])}:s={W}x10:r={FPS}",
+     *(["-loop", "1", "-t", f"{T:.3f}", "-i", S["intro"]["png"]] if S.get("intro") else []),
      "-filter_complex",
-     f"[0:v]ass={TMP}/subs.ass:fontsdir={FONTS}[s];[s][1:v]overlay=x='-W+W*t/{T:.3f}':y=0:shortest=1[v]",
+     (f"[2:v]format=rgba,fade=t=out:st={S['intro']['dur'] - 0.25:.2f}:d=0.25:alpha=1[ip];[0:v][ip]overlay=0:0:enable='lt(t,{S['intro']['dur']:.2f})'[b0];"
+      if S.get("intro") else "[0:v]null[b0];") +  # intro: capa (título grande) por cima dos primeiros segundos
+     f"[b0]ass={TMP}/subs.ass:fontsdir={FONTS}[s];[s][1:v]overlay=x='-W+W*t/{T:.3f}':y=0:shortest=1[v]",
      "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", *TAGS, "-pix_fmt", "yuv420p",
      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{T:.3f}", burned])
 
