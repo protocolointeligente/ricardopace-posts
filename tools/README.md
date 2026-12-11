@@ -49,6 +49,7 @@ Prova social, antes/depois e depoimentos: só reais, com autorização escrita.
 
 ## Atualização de 24/11/2026 (decisão do Ricardo)
 - **Sem clipe 3D de terceiros** (risco de direito autoral; nunca cortar marca d'água). Reels passam a ser 100% animação própria: `python3 tools/reel_anim.py <pasta>` (lê `reel.json`; `PREVIEW=1` gera só a folha de contato em `build/preview.jpg`) → `capa.json` → `python3 tools/finaliza_reel.py <pasta>`. Tipos de cena: gancho, frase, numero, versus, lista, cta. Vídeos reais do Ricardo continuam valendo quando ele mandar.
+- Vídeo real do Ricardo dentro do Reel animado (11/12/2026): qualquer cena do `reel.json` aceita `"video": {"src", "ss", "dur", "speed", "dim"}` (fundo escurecido com o mesmo tratamento de cor dos Reels reais; `dur` impede que o trecho invada o corte seguinte). Exemplos: `2026-12-14-peito-inclinado/` e `2026-12-17-consultoria/`, com `materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4`.
 - Narração Kokoro em `/home/claude/tts` (modelos do GitHub do kokoro-onnx). Puppeteer: `cd tools/carrossel && PUPPETEER_SKIP_DOWNLOAD=1 npm i --no-save puppeteer` (o `gfx/render.js` e o `stories/render.js` procuram lá, ou em `NODE_MODS`).
 - Estático "Imagem": `tools/carrossel/imagem.mjs specs.json` + `tools/carrossel/render.mjs` (design system do carrossel). Specs de 26/11–07/12 em `tools/carrossel/imagens-2026-11-26-a-12-07.json`.
 - Meta de volume (24/11): todo dia Reel 11:45 + estático 18:45 + 2 stories (pergunta 11:45, chamada do post 18:45).
