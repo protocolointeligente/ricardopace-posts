@@ -1,0 +1,49 @@
+[
+  {
+    "dir": "2026-12-16-treino-noite-sono",
+    "tag": "SÓ DÁ PRA TREINAR À NOITE?",
+    "title": "Treino à noite <o>não estraga</o> o sono",
+    "items": [
+      "23 estudos: <o>sem piora</o> no sono",
+      "O sono profundo até <o>subiu um pouco</o>",
+      "Treino muito pesado <o>até 1 h antes</o> de deitar: aí pode atrapalhar",
+      "Dê tempo pro corpo <o>esfriar</o> antes de deitar"
+    ],
+    "share": "Manda pra quem <o>só tem a noite</o> pra treinar.",
+    "ref": "Stutz et al., Sports Med 2019 (doi 10.1007/s40279-018-1015-0): meta-análise de 23 estudos com adultos saudáveis.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-07.jpg",
+    "pos": "50% 20%"
+  },
+  {
+    "dir": "2026-12-18-consultoria-2027",
+    "tag": "CONSULTORIA ONLINE",
+    "title": "2027 <o>com plano</o>",
+    "items": [
+      "Consulta de <o>avaliação</o>",
+      "Estratégia de <o>treino e alimentação</o>",
+      "Plano de treino e <o>plano alimentar</o>",
+      "Suplementação <o>só se precisar</o>"
+    ],
+    "share": "Manda pra quem <o>vai começar em janeiro</o>.",
+    "ref": "Ricardo Pace, personal trainer, CREF 014626-G/MG. R$ 249,90 por mês.",
+    "cta": "Quer começar? Manda <b class=\"o\">TREINO</b> no direct.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-06.jpg",
+    "pos": "50% 20%"
+  },
+  {
+    "dir": "2026-12-20-peso-festas",
+    "tag": "FIM DE ANO",
+    "title": "As festas engordam <o>menos</o> do que você pensa",
+    "size": 84,
+    "items": [
+      "Média do estudo: <o>menos de 0,5 kg</o>",
+      "O problema: <o>não saiu</o> nos meses seguintes",
+      "Ano após ano, <o>vai somando</o>",
+      "Volta a treinar na <o>1ª semana</o> de janeiro"
+    ],
+    "share": "Manda pra quem <o>já desistiu</o> de dezembro.",
+    "ref": "Yanovski et al., N Engl J Med 2000 (doi 10.1056/NEJM200003233421206): 195 adultos nos EUA, +0,37 kg nas festas.",
+    "photo": "/home/claude/ricardopace-posts/fotos/foto-08.jpg",
+    "pos": "45% 20%"
+  }
+]
