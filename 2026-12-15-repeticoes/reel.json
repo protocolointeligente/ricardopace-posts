@@ -1,0 +1,57 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "HIPERTROFIA",
+   "l1": "Acha que só",
+   "big": "PESO PESADO",
+   "l3": "faz crescer?",
+   "x": true,
+   "text": "Acha que só peso pesado faz o músculo crescer? Olha isso.",
+   "caption": "Só *peso pesado* faz crescer?"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE CONTA",
+   "title": "Chegar <o>perto da falha</o>",
+   "sub": "Com poucas ou muitas repetições, termina a série <o>quase sem conseguir mais uma</o>.",
+   "text": "O que conta é chegar perto da falha: terminar a série quase sem conseguir fazer mais uma.",
+   "caption": "O que conta é chegar *perto da falha.*"
+  },
+  {
+   "type": "numero",
+   "tag": "NÃO É ACHISMO",
+   "num": 21,
+   "label": "estudos comparados",
+   "note": "Carga <o>alta ou baixa</o>, até a falha: o músculo cresceu <o>parecido</o>",
+   "ref": "Schoenfeld et al., J Strength Cond Res 2017",
+   "text": "Uma revisão de vinte e um estudos comparou carga alta e carga baixa, com as séries até a falha. O músculo cresceu parecido nos dois."
+  },
+  {
+   "type": "frase",
+   "kicker": "MAS ATENÇÃO",
+   "title": "Pra <o>força máxima</o>, carga alta ganha",
+   "text": "Mas, se o objetivo é força máxima, a carga alta levou vantagem.",
+   "caption": "Pra *força máxima,* carga alta ganha."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "Usa <o>a seu favor</o>",
+   "items": [
+    "Articulação reclama? <span class=o>Menos peso, mais reps</span>",
+    "Quer força? <span class=o>Inclui séries pesadas</span>",
+    "Sempre <span class=o>perto da falha</span>"
+   ],
+   "text": "No seu treino: a articulação reclama? Menos peso e mais repetições. Quer força? Inclui séries pesadas. E sempre perto da falha."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>acha que leve não cresce</o>",
+   "text": "Manda pra quem acha que peso leve não faz crescer. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
