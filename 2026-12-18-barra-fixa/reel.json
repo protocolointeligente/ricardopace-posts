@@ -1,0 +1,49 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "COSTAS",
+   "l1": "Não sobe",
+   "big": "NENHUMA?",
+   "l3": "na barra fixa",
+   "x": true,
+   "text": "Não consegue fazer nenhuma barra fixa? Ficar só pendurado tentando não resolve.",
+   "caption": "Nenhuma *barra fixa?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O CAMINHO",
+   "title": "Treinar <o>as partes</o> do movimento",
+   "sub": "Primeiro força pra puxar, depois o movimento <o>completo</o>.",
+   "text": "O caminho é treinar as partes do movimento: primeiro ganhar força pra puxar, depois fazer o movimento completo.",
+   "caption": "Treina *as partes* do movimento."
+  },
+  {
+   "type": "lista",
+   "tag": "PASSO A PASSO",
+   "title": "Começa <o>assim</o>",
+   "items": [
+    "<span class=o>Puxada</span> na polia",
+    "Barra com <span class=o>elástico</span> ou máquina",
+    "<span class=o>Descida lenta</span>: sobe com ajuda, desce sozinho"
+   ],
+   "text": "Começa assim: primeiro, puxada na polia. Depois, barra com elástico ou na máquina de ajuda. Por fim, a descida lenta: sobe com ajuda e desce sozinho, devagar."
+  },
+  {
+   "type": "frase",
+   "kicker": "E A CONSTÂNCIA",
+   "title": "Anota e <o>tenta de novo</o> toda semana",
+   "sub": "Quando a descida ficar fácil, tenta a <o>primeira subida</o>.",
+   "text": "Anota e tenta de novo toda semana. Quando a descida lenta ficar fácil, tenta a primeira subida.",
+   "caption": "Descida ficou fácil? *Tenta subir.*"
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>sonha com a primeira barra</o>",
+   "text": "Manda pra quem sonha com a primeira barra. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
