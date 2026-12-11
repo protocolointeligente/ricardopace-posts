@@ -23,6 +23,11 @@ A pasta precisa ter reel.json:
   Cenas gancho/frase/cta mostram legenda (do "caption", ou do "text" se faltar); numero/versus/lista não (o texto já está na tela).
 - Os elementos de cada cena entram distribuídos ao longo da fala ("at": lista de frações 0–1 para ajustar).
 - Barras do "versus" sem número de estudo usam "val": "" e "note" dizendo que é esquema ilustrativo.
+- Vídeo real do Ricardo de fundo (qualquer cena, normalmente o gancho):
+  "video": {"src": "caminho.mp4", "ss": 6.0, "dur": 1.3, "speed": 0.7, "dim": 0.5}
+  src relativo à pasta do post ou absoluto; ss = segundo inicial; dur = segundos do original a usar
+  (para não invadir o corte seguinte); speed < 1 = câmera lenta (suavizada por mistura de quadros); dim = escurecimento (0–1).
+  Os quadros são extraídos com o mesmo tratamento de cor dos Reels reais; se o trecho acabar antes da cena, o último quadro fica.
 """
 import json, os, subprocess, sys, html, re, wave
 import numpy as np
@@ -84,7 +89,22 @@ def rich(t):  # <o>..</o> -> span laranja
 
 
 # ---------- cenas ----------
+def video_layer(i, s):
+    if not s.get('video'):
+        return ''
+    d = s['video'].get('dim', .5)
+    return (f'<div class="vbg"><img id="vb{i}"></div>'
+            f'<div class="vsh" style="background:linear-gradient(180deg,rgba(20,18,16,{d + .15:.2f}) 0%,'
+            f'rgba(20,18,16,{d:.2f}) 45%,rgba(20,18,16,{min(d + .3, .95):.2f}) 100%)"></div>')
+
+
 def scene_html(i, s):
+    h = _scene_html(i, s)
+    v = video_layer(i, s)
+    return h.replace(f'id="c{i}">', f'id="c{i}">{v}', 1) if v else h
+
+
+def _scene_html(i, s):
     t = s['type']
     if t == 'gancho':
         x = '<div class="xm" id="x%d">✗</div>' % i if s.get('x') else ''
@@ -154,6 +174,8 @@ li b{flex:none;width:92px;height:92px;background:#FF650F;color:#141210;display:f
  -webkit-text-stroke:3px #141210;paint-order:stroke fill;text-shadow:0 6px 0 #141210,0 10px 30px rgba(0,0,0,.65)}
 #brand{position:absolute;left:0;right:0;top:1550px;display:flex;justify-content:center;opacity:.9}
 #brand img{display:block;height:56px;width:auto}
+.vbg{position:absolute;inset:0;overflow:hidden}.vbg img{width:100%;height:100%;object-fit:cover;display:block}.vsh{position:absolute;inset:0}
+.sc.comvideo .stripes{opacity:.08}
 '''
 
 
@@ -187,13 +209,22 @@ def build(pasta):
         caps[-1]['t'] = round(x['start'] + x['dur'] - .05, 3)
     for i in range(len(caps) - 1):
         caps[i]['t'] = min(caps[i]['t'], caps[i + 1]['f'])
+    vids = {}
+    for i, (s, x) in enumerate(zip(sc, tl)):
+        if s.get('video'):
+            vids[i] = frames_video(pasta, i, s['video'], x['dur'])
     body = ''.join(scene_html(i, s) for i, s in enumerate(sc))
+    for i in vids:
+        body = body.replace(f'class="sc {sc[i]["type"]}" id="c{i}"', f'class="sc {sc[i]["type"]} comvideo" id="c{i}"', 1)
     capdiv = ''.join(f'<div class="cp" id="k{j}">{c["h"]}</div>' for j, c in enumerate(caps))
     meta = [{'type': s['type'], 'at': s.get('at'), **x} for s, x in zip(sc, tl)]
     page = f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{GFX}/base.css">
 <script src="{GFX}/gsap.min.js"></script><style>{CSS}</style></head><body><div class="bg"></div><div class="grid" id="grid"></div>
 <div id="prog"></div>{body}<div id="cap">{capdiv}</div><div id="brand"><img src="{LOGO}"></div>
 <script>
+const V={json.dumps(vids)};
+let PEND=[];window.frameReady=()=>Promise.all(PEND).then(()=>{{PEND=[]}});
+function vf(i,k){{const im=document.getElementById('vb'+i),f=V[i][Math.max(0,Math.min(V[i].length-1,k))];if(im.dataset.f!==f){{im.dataset.f=f;im.src=f;PEND.push(im.decode().catch(()=>0));}}}}
 const M={json.dumps(meta)},C={json.dumps([{k: c[k] for k in ('f', 't')} for c in caps])},TOT={total};
 document.fonts.ready.then(()=>{{
 document.querySelectorAll('.l1,.big,.num').forEach(e=>{{const o0=e.textContent;if(e.dataset.v)e.textContent=o0.replace(/^(.*?)0(.*)$/,(_,a,b)=>a+(+e.dataset.v).toFixed(+e.dataset.d).replace('.',',')+b);let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+2&&z>40){{z-=4;e.style.fontSize=z+'px'}}e.textContent=o0;}});
@@ -213,6 +244,9 @@ M.forEach((m,i)=>{{
       tl.to(e,{{x:9,duration:.05,yoyo:true,repeat:5}},t0+.34);
     }} else tl.fromTo(e,{{y:70,opacity:0}},{{y:0,opacity:1,duration:.32,ease:'power4.out'}},t0);
   }});
+  if(V[i]){{const o={{k:0}},n=V[i].length;vf(i,0);
+    tl.to(o,{{k:n-1,duration:n/30,ease:'none',onUpdate:()=>vf(i,Math.round(o.k))}},m.start);
+    tl.fromTo('#vb'+i,{{scale:1.0}},{{scale:1.07,duration:m.dur,ease:'none'}},m.start);}}
   if(m.type==='gancho'){{
     tl.fromTo('#st'+i,{{x:-160}},{{x:160,duration:m.dur,ease:'none'}},m.start);
     tl.fromTo('#rg'+i,{{scale:.3,opacity:.5}},{{scale:1.3,opacity:0,duration:1.1,repeat:Math.ceil(m.dur/1.1),ease:'power2.out'}},m.start);
@@ -248,6 +282,25 @@ tl.to({{}},{{duration:0.01}},TOT); window.tl=tl;}});
     mudo = os.path.join(pasta, 'video-mudo.mp4')
     sh('node', os.path.join(GFX, 'render.js'), pg, str(total), '0', mudo)
     mix(pasta, tl, total, mudo)
+
+
+# ---------- vídeo real de fundo ----------
+COR = 'eq=contrast=1.07:saturation=1.1,colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02,vignette=PI/5'  # tratamento dos Reels reais
+
+
+def frames_video(pasta, i, v, dur):
+    src = v['src'] if os.path.isabs(v['src']) else os.path.join(pasta, v['src'])
+    out = os.path.join(pasta, 'build', f'v{i}')
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        os.remove(os.path.join(out, f))
+    sp = v.get('speed', 1.0)
+    lim = ['-t', str(v['dur'])] if v.get('dur') else []
+    suave = ',minterpolate=fps=30:mi_mode=blend' if sp < 0.8 else ''
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', str(v.get('ss', 0)), *lim, '-i', src, '-an',
+       '-vf', f'setpts=PTS/{sp}{suave},fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{COR}',
+       '-frames:v', str(int(dur * 30) + 1), '-q:v', '3', os.path.join(out, 'f%04d.jpg'))
+    return ['file://' + os.path.join(out, f) for f in sorted(os.listdir(out))]
 
 
 # ---------- trilha sintetizada + mixagem ----------

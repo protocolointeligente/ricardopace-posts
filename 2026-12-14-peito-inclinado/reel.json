@@ -1,0 +1,63 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "PEITORAL",
+   "l1": "Parte de cima do peitoral",
+   "big": "NÃO CRESCE?",
+   "l3": "olha o seu supino",
+   "video": {
+    "src": "../materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4",
+    "ss": 6.02,
+    "dur": 1.33,
+    "speed": 0.4,
+    "dim": 0.45
+   },
+   "text": "A parte de cima do peitoral não cresce? Olha o seu treino: talvez só tenha supino reto.",
+   "caption": "Parte de cima do peitoral não cresce? *Só supino reto?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE MUDA",
+   "title": "O inclinado <o>mira</o> a parte de cima do peitoral",
+   "sub": "Com o banco inclinado, essa parte do músculo <o>tende a ganhar mais</o>.",
+   "video": {
+    "src": "../materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4",
+    "ss": 6.02,
+    "dur": 1.33,
+    "speed": 0.32,
+    "dim": 0.62
+   },
+   "text": "Com o banco inclinado, a parte de cima do peitoral tende a ganhar mais.",
+   "caption": "No inclinado, *a parte de cima* ganha mais."
+  },
+  {
+   "type": "numero",
+   "tag": "NÃO É ACHISMO",
+   "num": 8,
+   "label": "semanas de treino",
+   "note": "<o>47 homens iniciantes</o>: quem fez o inclinado cresceu mais na parte de cima do peitoral",
+   "ref": "Chaves et al., Int J Exerc Sci 2020",
+   "text": "Num estudo de oito semanas com quarenta e sete homens iniciantes, quem fez supino inclinado cresceu mais na parte de cima do peitoral do que quem fez só o reto."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "Faz <o>assim</o>",
+   "items": [
+    "Parte de cima atrás? <span class=o>Começa pelo inclinado</span>",
+    "Gosta do reto? <span class=o>Mantém e soma o inclinado</span>",
+    "Desce controlando, <span class=o>sem quicar</span>"
+   ],
+   "text": "No seu treino: a parte de cima está atrás? Começa pelo inclinado. Gosta do reto? Mantém, e soma o inclinado. E desce controlando, sem quicar a barra."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>só faz supino reto</o>",
+   "text": "Manda pra quem só faz supino reto. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
