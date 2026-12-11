@@ -1,0 +1,50 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "DOR NAS COSTAS",
+   "l1": "Dor nas costas",
+   "big": "PAROU TUDO?",
+   "l3": "não é a saída",
+   "x": true,
+   "text": "Dor nas costas e parou de treinar? Ficar parado não costuma ser a saída.",
+   "caption": "Dor nas costas? *Parou tudo?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE A CIÊNCIA MOSTRA",
+   "title": "Exercício <o>ajuda</o> na dor lombar",
+   "sub": "Na dor que dura mais de 3 meses, sem causa grave, o exercício <o>reduz a dor</o>.",
+   "text": "Na dor lombar que dura mais de três meses, sem causa grave, o exercício ajuda a reduzir a dor.",
+   "caption": "Exercício *reduz a dor* lombar."
+  },
+  {
+   "type": "numero",
+   "tag": "NÃO É ACHISMO",
+   "num": 249,
+   "label": "estudos analisados",
+   "note": "Exercício reduziu a dor <o>mais do que não tratar</o>",
+   "ref": "Hayden et al., Cochrane Database Syst Rev 2021",
+   "text": "Uma revisão com duzentos e quarenta e nove estudos mostrou que o exercício reduz a dor mais do que não tratar ou só o cuidado de sempre."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "Volta <o>assim</o>",
+   "items": [
+    "Começa <span class=o>leve</span> e sobe aos poucos",
+    "Fortalece <span class=o>quadril e tronco</span>",
+    "Dor forte ou na perna? <span class=o>Procura avaliação</span>"
+   ],
+   "text": "Volta assim: começa leve e sobe aos poucos. Fortalece quadril e tronco. E se a dor for forte, ou descer pra perna, procura avaliação antes."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>vive reclamando das costas</o>",
+   "text": "Manda pra quem vive reclamando das costas. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
