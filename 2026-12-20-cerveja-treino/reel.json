@@ -1,0 +1,61 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "FIM DE ANO",
+   "l1": "Cerveja depois",
+   "big": "DO TREINO?",
+   "l3": "olha isso",
+   "x": true,
+   "text": "Fim de ano, cerveja depois do treino? Olha o que um estudo mostrou.",
+   "caption": "Cerveja *depois do treino?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE ACONTECE",
+   "title": "Muito álcool <o>freia</o> o músculo",
+   "sub": "Depois do treino, o corpo está <o>reconstruindo</o> o músculo.",
+   "text": "Depois do treino, o corpo está reconstruindo o músculo. Muito álcool freia esse processo.",
+   "caption": "Muito álcool *freia* o músculo."
+  },
+  {
+   "type": "numero",
+   "tag": "NÃO É ACHISMO",
+   "num": 37,
+   "pre": "até ",
+   "suf": "%",
+   "label": "menos construção de músculo",
+   "note": "Com cerca de <o>12 doses</o> depois do treino. Mesmo junto com proteína, caiu <o>24%</o>",
+   "ref": "Parr et al., PLoS One 2014 (8 homens)",
+   "text": "Num estudo, depois de cerca de doze doses, a construção de proteína no músculo caiu até trinta e sete por cento. E mesmo junto com proteína, caiu vinte e quatro por cento."
+  },
+  {
+   "type": "frase",
+   "kicker": "DETALHE",
+   "title": "Foi <o>bebedeira</o>, não um copo",
+   "sub": "O estudo testou cerca de 12 doses <o>de uma vez</o>.",
+   "text": "Detalhe: o estudo testou cerca de doze doses de uma vez. Isso é bebedeira, não um copo.",
+   "caption": "Foi *bebedeira,* não um copo."
+  },
+  {
+   "type": "lista",
+   "tag": "NAS FESTAS",
+   "title": "Faz <o>assim</o>",
+   "items": [
+    "Treina e <span class=o>come proteína</span>",
+    "Bebe <span class=o>menos e mais devagar</span>",
+    "Intercala com <span class=o>água</span>",
+    "<span class=o>Não pula</span> o treino da semana"
+   ],
+   "text": "Nas festas: treina e come proteína. Bebe menos e mais devagar, intercalando com água. E não pula o treino da semana."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>vai brindar depois do treino</o>",
+   "text": "Manda pra quem vai brindar depois do treino. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
