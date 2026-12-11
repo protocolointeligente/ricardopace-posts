@@ -1,0 +1,50 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "MITO OU VERDADE",
+   "l1": "Descer",
+   "big": "BEM DEVAGAR",
+   "l3": "faz crescer mais?",
+   "x": true,
+   "text": "Você desce o peso bem devagar achando que cresce mais? Olha isso.",
+   "caption": "Descer *bem devagar* cresce mais?"
+  },
+  {
+   "type": "numero",
+   "tag": "NÃO É ACHISMO",
+   "num": 8,
+   "label": "estudos comparados",
+   "note": "De <o>meio segundo a 8 segundos</o> por repetição: o músculo cresceu parecido",
+   "ref": "Schoenfeld et al., Sports Med 2015",
+   "text": "Uma revisão de oito estudos comparou repetições de meio segundo até oito segundos, com as séries até a falha. O músculo cresceu parecido."
+  },
+  {
+   "type": "frase",
+   "kicker": "MAS CUIDADO",
+   "title": "Devagar <o>demais</o> pode atrapalhar",
+   "sub": "Repetições com mais de 10 segundos parecem <o>render menos</o>.",
+   "text": "Mas devagar demais pode atrapalhar: repetições com mais de dez segundos parecem render menos.",
+   "caption": "Devagar *demais* pode atrapalhar."
+  },
+  {
+   "type": "lista",
+   "tag": "NO SEU TREINO",
+   "title": "O que <o>vale</o>",
+   "items": [
+    "Desce <span class=o>controlando</span>, sem largar",
+    "Sobe com <span class=o>firmeza</span>, sem tranco",
+    "Termina <span class=o>perto da falha</span>"
+   ],
+   "text": "No seu treino: desce controlando, sem largar o peso. Sobe com firmeza, sem dar tranco. E termina a série perto da falha, que é o que mais pesa."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>conta 5 segundos na descida</o>",
+   "text": "Manda pra quem conta cinco segundos na descida. Quer o seu treino montado? Manda treino no direct.",
+   "caption": "Quer o seu *treino montado?* Manda *TREINO* no direct."
+  }
+ ]
+}
