@@ -1,0 +1,81 @@
+{
+ "voice": "pm_alex",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "type": "gancho",
+   "tag": "TREINO SEM RESULTADO?",
+   "l1": "Treina há meses",
+   "big": "E NADA MUDA?",
+   "l3": "não é falta de esforço",
+   "video": {
+    "src": "../materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4",
+    "ss": 0,
+    "dur": 2.7,
+    "speed": 1.0,
+    "dim": 0.45
+   },
+   "text": "Treina há meses e o espelho não muda? O problema pode não ser você.",
+   "caption": "Treina há meses *e nada muda?*"
+  },
+  {
+   "type": "frase",
+   "kicker": "O QUE COSTUMA FALTAR",
+   "title": "Um <o>plano</o>, não mais esforço",
+   "sub": "Treino que <o>evolui</o> toda semana e comida que <o>cabe na sua rotina</o>.",
+   "video": {
+    "src": "../materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4",
+    "ss": 2.8,
+    "dur": 3.15,
+    "speed": 1.0,
+    "dim": 0.62
+   },
+   "text": "Quase sempre falta um plano: treino que evolui toda semana, e alimentação que cabe na sua rotina.",
+   "caption": "Falta um *plano,* não mais esforço."
+  },
+  {
+   "type": "frase",
+   "kicker": "QUEM SOU EU",
+   "title": "Prazer, <o>Ricardo Pace</o>",
+   "sub": "Personal trainer, professor universitário e mestre em Educação Física.",
+   "video": {
+    "src": "../materiais/videos-ricardo/video-1-montagem-2026-12-06.mp4",
+    "ss": 7.4,
+    "dur": 2.6,
+    "speed": 1.0,
+    "dim": 0.5
+   },
+   "text": "Prazer, Ricardo Pace. Personal trainer, professor universitário e mestre em Educação Física.",
+   "caption": "Prazer, *Ricardo Pace.*"
+  },
+  {
+   "type": "lista",
+   "tag": "CONSULTORIA ONLINE",
+   "title": "O que <o>você recebe</o>",
+   "items": [
+    "Consulta de avaliação",
+    "Estratégia de treino e alimentação",
+    "Plano de treino e plano alimentar",
+    "Suplementação, <span class=o>se precisar</span>"
+   ],
+   "text": "Na consultoria você recebe: consulta de avaliação, estratégia de treino e alimentação, plano de treino, plano alimentar, e suplementação, se precisar."
+  },
+  {
+   "type": "numero",
+   "tag": "CONSULTORIA ONLINE",
+   "num": 249.9,
+   "dec": 2,
+   "pre": "R$ ",
+   "label": "por mês",
+   "note": "Tudo isso <o>montado pra você</o>",
+   "text": "Tudo isso por duzentos e quarenta e nove reais e noventa por mês."
+  },
+  {
+   "type": "cta",
+   "share": "Manda pra quem <o>treina e não vê resultado</o>",
+   "q": "Quer começar?",
+   "text": "Manda pra quem treina e não vê resultado. Quer começar? Manda treino no direct que eu te explico.",
+   "caption": "Quer começar? Manda *TREINO* no direct."
+  }
+ ]
+}
