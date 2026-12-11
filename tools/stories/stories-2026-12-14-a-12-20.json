@@ -26,15 +26,14 @@
   "arrow": "↓"
  },
  {
-  "file": "2026-12-15-story-video/01.jpg",
+  "file": "2026-12-15-story-post/01.jpg",
   "bg": "",
-  "card": "/home/claude/ricardopace-posts/2026-12-15-repeticoes/capa.jpg",
-  "tag": "VÍDEO NOVO",
-  "title": "6 ou 20 <span class=o>repetições?</span>",
-  "cta": "Toca no meu nome e assiste",
+  "card": "/home/claude/ricardopace-posts/2026-12-15-leg-press-erros/01.jpg",
+  "tag": "POST NOVO",
+  "title": "5 erros no <span class=o>leg press</span>",
+  "cta": "Toca no meu nome e confere o carrossel",
   "arrow": "",
-  "top": true,
-  "cardw": 400
+  "top": true
  },
  {
   "file": "2026-12-16-story-pergunta/01.jpg",
@@ -45,15 +44,14 @@
   "arrow": "↓"
  },
  {
-  "file": "2026-12-16-story-video/01.jpg",
+  "file": "2026-12-16-story-post/01.jpg",
   "bg": "",
-  "card": "/home/claude/ricardopace-posts/2026-12-16-dor-costas/capa.jpg",
-  "tag": "VÍDEO NOVO",
-  "title": "Dor nas costas? <span class=o>Parar não resolve</span>",
-  "cta": "Toca no meu nome e assiste",
+  "card": "/home/claude/ricardopace-posts/2026-12-16-treino-noite-sono/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Treino à noite <span class=o>estraga o sono?</span>",
+  "cta": "Toca no meu nome e confere o post",
   "arrow": "",
-  "top": true,
-  "cardw": 400
+  "top": true
  },
  {
   "file": "2026-12-17-story-pergunta/01.jpg",
@@ -72,15 +70,14 @@
   "arrow": "↓"
  },
  {
-  "file": "2026-12-18-story-video/01.jpg",
+  "file": "2026-12-18-story-post/01.jpg",
   "bg": "",
-  "card": "/home/claude/ricardopace-posts/2026-12-18-barra-fixa/capa.jpg",
-  "tag": "VÍDEO NOVO",
-  "title": "Nenhuma <span class=o>barra fixa?</span>",
-  "cta": "Toca no meu nome e assiste",
+  "card": "/home/claude/ricardopace-posts/2026-12-18-consultoria-2027/01.jpg",
+  "tag": "POST NOVO",
+  "title": "2027 <span class=o>com plano</span>",
+  "cta": "Toca no meu nome e confere o post",
   "arrow": "",
-  "top": true,
-  "cardw": 400
+  "top": true
  },
  {
   "file": "2026-12-19-story-pergunta/01.jpg",
@@ -91,15 +88,14 @@
   "arrow": "↓"
  },
  {
-  "file": "2026-12-19-story-video/01.jpg",
+  "file": "2026-12-19-story-post/01.jpg",
   "bg": "",
-  "card": "/home/claude/ricardopace-posts/2026-12-19-descer-devagar/capa.jpg",
-  "tag": "VÍDEO NOVO",
-  "title": "Descer devagar <span class=o>cresce mais?</span>",
-  "cta": "Toca no meu nome e assiste",
+  "card": "/home/claude/ricardopace-posts/2026-12-19-bulgaro/01.jpg",
+  "tag": "POST NOVO",
+  "title": "Odeia o <span class=o>búlgaro?</span>",
+  "cta": "Toca no meu nome e confere o carrossel",
   "arrow": "",
-  "top": true,
-  "cardw": 400
+  "top": true
  },
  {
   "file": "2026-12-20-story-pergunta/01.jpg",
@@ -110,15 +106,14 @@
   "arrow": "↓"
  },
  {
-  "file": "2026-12-20-story-video/01.jpg",
+  "file": "2026-12-20-story-post/01.jpg",
   "bg": "",
-  "card": "/home/claude/ricardopace-posts/2026-12-20-cerveja-treino/capa.jpg",
-  "tag": "VÍDEO NOVO",
-  "title": "Cerveja depois <span class=o>do treino?</span>",
-  "cta": "Toca no meu nome e assiste",
+  "card": "/home/claude/ricardopace-posts/2026-12-20-peso-festas/01.jpg",
+  "tag": "POST NOVO",
+  "title": "As festas <span class=o>engordam?</span>",
+  "cta": "Toca no meu nome e confere o post",
   "arrow": "",
-  "top": true,
-  "cardw": 400
+  "top": true
  },
  {
   "file": "2026-12-17-story-consultoria/01.jpg",
