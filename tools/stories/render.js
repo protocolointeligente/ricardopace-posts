@@ -24,7 +24,7 @@ li:before{content:"✓";flex:none;width:76px;height:76px;background:#FF650F;colo
 .card{position:absolute;left:250px;right:250px;bottom:300px;border:6px solid #FF650F;transform:rotate(-2deg);box-shadow:0 30px 80px rgba(0,0,0,.6)}.card img{display:block;width:100%}
 .h{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-size:34px;font-weight:800;opacity:.8}
 </style></head><body><div class="bg"></div><div class="sh"></div>
-${s.card?`<div class="card"><img src="${url(s.card)}"></div>`:''}
+${s.card?`<div class="card"${s.cardw?` style="left:${(1080-s.cardw)/2}px;right:auto;bottom:340px;width:${s.cardw}px"`:''}><img src="${url(s.card)}"></div>`:''}
 <div class="w">${s.tag?`<div class="tag">${s.tag}</div>`:''}<div class="t">${s.title}</div>
 ${s.sub?`<div class="sub">${s.sub}</div>`:''}${s.list?`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
 ${s.cta?`<div class="cta">${s.cta}</div>`:''}${s.arrow&&!s.top?`<div class="ar">${s.arrow}</div>`:''}</div>

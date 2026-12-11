@@ -1,94 +1,165 @@
 [
  {
-  "file": "2026-11-03-story-enquete/01.jpg",
-  "bg": "/home/claude/fotos/foto-10.png",
+  "file": "2026-12-14-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-09.jpg",
   "tag": "PERGUNTA RÁPIDA",
-  "title": "Seu ombro já <span class=o>incomodou</span> no supino?",
-  "cta": "Responde aqui: <b>SIM</b> ou <b>NÃO</b>",
+  "title": "Você faz <span class=o>supino inclinado</span> no treino?",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>ÀS VEZES</b>",
   "arrow": "↓"
  },
  {
-  "file": "2026-11-03-story-reel/01.jpg",
-  "bg": "bg-reel.jpg",
-  "tag": "VÍDEO NOVO NO PERFIL",
-  "title": "2 ajustes que tiram o <span class=o>peso do ombro</span> no supino",
-  "cta": "Toca no meu nome e assiste",
-  "arrow": "↑",
-  "top": true
- },
- {
-  "file": "2026-11-04-story-enquete/01.jpg",
+  "file": "2026-12-14-story-post/01.jpg",
   "bg": "",
-  "tag": "ME CONTA",
-  "title": "Quantos dias por semana você <span class=o>consegue</span> treinar?",
-  "cta": "Responde aqui só com o <b>número</b>",
-  "arrow": "↓"
- },
- {
-  "file": "2026-11-04-story-carrossel/01.jpg",
-  "bg": "",
-  "card": "card-carrossel.jpg",
+  "card": "/home/claude/ricardopace-posts/2026-12-07-passos-por-dia/01.jpg",
   "tag": "POST NOVO",
-  "title": "Dá pra crescer treinando <span class=o>3x</span> na semana?",
-  "cta": "Toca no meu nome e arrasta o post",
-  "arrow": "↑",
+  "title": "Quantos <span class=o>passos por dia?</span>",
+  "cta": "Toca no meu nome e confere o post",
+  "arrow": "",
   "top": true
  },
  {
-  "file": "2026-11-05-story-consultoria/01.jpg",
-  "bg": "/home/claude/fotos/foto-09.png",
-  "title": "Você treina, se esforça… e o <span class=o>espelho não muda?</span>",
-  "sub": ""
+  "file": "2026-12-15-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-11.jpg",
+  "tag": "ME CONTA",
+  "title": "Quantas <span class=o>repetições</span> você faz por série?",
+  "cta": "Responde aqui: <b>ATÉ 8</b>, <b>8 A 12</b> ou <b>MAIS DE 12</b>",
+  "arrow": "↓"
  },
  {
-  "file": "2026-11-05-story-consultoria/02.jpg",
-  "bg": "/home/claude/fotos/foto-09.png",
-  "title": "Muitas vezes não é falta de vontade.",
-  "sub": "É falta de um <b>plano feito pra você</b>, pra sua idade e pra sua rotina."
+  "file": "2026-12-15-story-video/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-15-repeticoes/capa.jpg",
+  "tag": "VÍDEO NOVO",
+  "title": "6 ou 20 <span class=o>repetições?</span>",
+  "cta": "Toca no meu nome e assiste",
+  "arrow": "",
+  "top": true,
+  "cardw": 400
  },
  {
-  "file": "2026-11-05-story-consultoria/03.jpg",
-  "bg": "/home/claude/fotos/foto-05.png",
+  "file": "2026-12-16-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-06.jpg",
+  "tag": "PERGUNTA RÁPIDA",
+  "title": "Você sente <span class=o>dor nas costas</span> no dia a dia?",
+  "cta": "Responde aqui: <b>SIM</b>, <b>NÃO</b> ou <b>ÀS VEZES</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-16-story-video/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-16-dor-costas/capa.jpg",
+  "tag": "VÍDEO NOVO",
+  "title": "Dor nas costas? <span class=o>Parar não resolve</span>",
+  "cta": "Toca no meu nome e assiste",
+  "arrow": "",
+  "top": true,
+  "cardw": 400
+ },
+ {
+  "file": "2026-12-17-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-10.jpg",
+  "tag": "ME CONTA",
+  "title": "O que mais te <span class=o>trava</span> hoje?",
+  "cta": "Responde aqui: <b>TEMPO</b>, <b>DIETA</b> ou <b>CONSTÂNCIA</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-18-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-08.jpg",
+  "tag": "PERGUNTA RÁPIDA",
+  "title": "Quantas <span class=o>barras fixas</span> você faz?",
+  "cta": "Responde aqui: <b>NENHUMA</b>, <b>1 A 5</b> ou <b>MAIS DE 5</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-18-story-video/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-18-barra-fixa/capa.jpg",
+  "tag": "VÍDEO NOVO",
+  "title": "Nenhuma <span class=o>barra fixa?</span>",
+  "cta": "Toca no meu nome e assiste",
+  "arrow": "",
+  "top": true,
+  "cardw": 400
+ },
+ {
+  "file": "2026-12-19-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-12.jpg",
+  "tag": "ME CONTA",
+  "title": "Você <span class=o>controla a descida</span> do peso?",
+  "cta": "Responde aqui: <b>SEMPRE</b>, <b>ÀS VEZES</b> ou <b>NUNCA PENSEI NISSO</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-19-story-video/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-19-descer-devagar/capa.jpg",
+  "tag": "VÍDEO NOVO",
+  "title": "Descer devagar <span class=o>cresce mais?</span>",
+  "cta": "Toca no meu nome e assiste",
+  "arrow": "",
+  "top": true,
+  "cardw": 400
+ },
+ {
+  "file": "2026-12-20-story-pergunta/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-07.jpg",
+  "tag": "FIM DE ANO",
+  "title": "Nas festas, o seu <span class=o>treino para?</span>",
+  "cta": "Responde aqui: <b>PARA</b>, <b>DIMINUI</b> ou <b>SIGO FIRME</b>",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-20-story-video/01.jpg",
+  "bg": "",
+  "card": "/home/claude/ricardopace-posts/2026-12-20-cerveja-treino/capa.jpg",
+  "tag": "VÍDEO NOVO",
+  "title": "Cerveja depois <span class=o>do treino?</span>",
+  "cta": "Toca no meu nome e assiste",
+  "arrow": "",
+  "top": true,
+  "cardw": 400
+ },
+ {
+  "file": "2026-12-17-story-consultoria/01.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-07.jpg",
+  "tag": "2027 TÁ CHEGANDO",
+  "title": "Vai começar o ano <span class=o>com o mesmo treino?</span>",
+  "cta": "Se não deu resultado até agora…",
+  "arrow": "↓"
+ },
+ {
+  "file": "2026-12-17-story-consultoria/02.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-12.jpg",
+  "title": "Faz diferente: <span class=o>com um plano.</span>",
+  "sub": "Treino que cabe na <b>sua semana</b>, alimentação que você <b>consegue seguir</b> e ajustes conforme você evolui."
+ },
+ {
+  "file": "2026-12-17-story-consultoria/03.jpg",
+  "bg": "/home/claude/ricardopace-posts/fotos/foto-05.jpg",
   "title": "Prazer, <span class=o>Ricardo Pace</span>",
-  "sub": "Personal (CREF 014626-G/MG), professor universitário e mestre em Educação Física. Monto treino com base em ciência, não em moda."
+  "sub": "Personal trainer (CREF 014626-G/MG), professor universitário e mestre em Educação Física. Treino com base em <b>ciência</b>, não em moda."
  },
  {
-  "file": "2026-11-05-story-consultoria/04.jpg",
+  "file": "2026-12-17-story-consultoria/04.jpg",
   "bg": "",
   "tag": "CONSULTORIA ONLINE",
   "title": "O que você <span class=o>recebe</span>",
   "list": [
    "Consulta de avaliação",
    "Estratégia de treino e alimentação",
-   "Plano de treino com técnica e execução",
+   "Plano de treino",
    "Plano alimentar",
    "Suplementação, se precisar"
   ]
  },
  {
-  "file": "2026-11-05-story-consultoria/05.jpg",
+  "file": "2026-12-17-story-consultoria/05.jpg",
   "bg": "",
-  "tag": "BLACK FRIDAY · ATÉ 09/12",
-  "title": "De R$ 249,90 por <span class=o>R$ 199,90</span>/mês",
-  "cta": "Responde <b>TREINO</b> aqui que eu te mando como funciona",
+  "tag": "CONSULTORIA ONLINE",
+  "title": "<span class=o>R$ 249,90</span>/mês",
+  "sub": "Dúvidas e ajustes pelo <b>WhatsApp</b>. Mercado Pago ou Pix.",
+  "cta": "Responde <b>TREINO</b> aqui que eu te explico como funciona",
   "arrow": "↓"
- },
- {
-  "file": "2026-11-06-story-caixinha/01.jpg",
-  "bg": "/home/claude/fotos/foto-07.png",
-  "tag": "CAIXINHA DE PERGUNTAS",
-  "title": "Me pergunta <span class=o>qualquer coisa</span> sobre treino depois dos 30",
-  "cta": "Responde aqui. As melhores eu respondo nos stories",
-  "arrow": "↓"
- },
- {
-  "file": "2026-11-18-story-reel/01.jpg",
-  "bg": "2026-11-18-reserva-supino/story-bg.jpg",
-  "tag": "VÍDEO NOVO NO PERFIL",
-  "title": "Dava pra fazer <span class=o>mais 2.</span> E eu parei.",
-  "sub": "Por que parar <b>antes da falha</b> também faz crescer.",
-  "cta": "Toca no meu nome e assiste ↑",
-  "arrow": "↑",
-  "top": true
  }
 ]
